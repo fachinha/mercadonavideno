@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Navideño Bariloche · 16 al 27 de Diciembre · Puerto San Carlos</title>
+  <meta name="description" content="Del 16 al 27 de diciembre en Puerto San Carlos, Bariloche. Más de 100 emprendimientos locales, regalos artesanales, sabores patagónicos, talleres gratuitos y Papá Noel frente al Nahuel Huapi." />
+  <meta name="theme-color" content="#A9101E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23A9101E'/%3E%3Cpolygon points='32,10 46,32 38,32 49,50 15,50 26,32 18,32' fill='%239BCA34'/%3E%3Ccircle cx='32' cy='10' r='4.5' fill='%23FFD166'/%3E%3C/svg%3E" />
+
+  <!-- Tipografías comerciales con personalidad (carga no bloqueante) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Paytone+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Paytone+One&display=swap" rel="stylesheet" />
+  </noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Capa para chispas interactivas al tocar los animalitos -->
+  <div id="sparkle-layer" aria-hidden="true"></div>
+
+  <!-- HEADER GLASSMORPHIC FIJO -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="Mercado Navideño Bariloche - Ir al inicio">
+        <svg class="wreath-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3" opacity="0.85" />
+          <path d="M32 7C26 7 21 10 18 14M32 7C38 7 43 10 46 14" stroke="#9BCA34" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M12 24C9 30 10 38 14 44M52 24C55 30 54 38 50 44" stroke="#9BCA34" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M20 51C25 55 39 55 44 51" stroke="#9BCA34" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="32" cy="7" r="3.2" fill="#FF3B3F"/>
+          <circle cx="27.5" cy="8.5" r="2.3" fill="#FFD166"/>
+          <circle cx="36.5" cy="8.5" r="2.3" fill="#FFD166"/>
+          <path d="M32 18L34.4 23.2L40 23.9L35.8 27.8L36.9 33.4L32 30.6L27.1 33.4L28.2 27.8L24 23.9L29.6 23.2L32 18Z" fill="#FFD166"/>
+          <path d="M23 43H41L36 33H28L23 43Z" fill="#FFFFFF" opacity="0.92"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-upper">MERCADO</span>
+          <span class="brand-script">Navideño</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link">Inicio</a>
+        <a href="#el-mercado" class="nav-link">El Mercado</a>
+        <a href="#agenda" class="nav-link">Agenda</a>
+        <a href="#emprendimientos" class="nav-link">Emprendimientos</a>
+        <a href="#cartita" class="nav-link">Cartita a Papá Noel</a>
+        <a href="#ubicacion" class="nav-link">Ubicación</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#agenda" class="btn-live-cta btn-header-cta">
+          <span class="dotlive" aria-hidden="true"></span>
+          <span>16 al 27 Dic · Agenda</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú de navegación">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" class="line-1"></line>
+            <line x1="3" y1="12" x2="21" y2="12" class="line-2"></line>
+            <line x1="3" y1="18" x2="21" y2="18" class="line-3"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer móvil -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Navegación móvil">
+        <a href="#inicio" class="mobile-link">Inicio</a>
+        <a href="#el-mercado" class="mobile-link">El Mercado y Rubros</a>
+        <a href="#agenda" class="mobile-link">Agenda 16 al 27 Dic</a>
+        <a href="#emprendimientos" class="mobile-link">Más de 100 Emprendimientos</a>
+        <a href="#cartita" class="mobile-link">Escribile a Papá Noel</a>
+        <a href="#ubicacion" class="mobile-link">Cómo llegar a Puerto San Carlos</a>
+        <a href="https://www.instagram.com/sec.produccionyempleo/" target="_blank" rel="noopener noreferrer" class="btn-live-cta mobile-drawer-cta">
+          <span class="dotlive" aria-hidden="true"></span>
+          <span>Novedades en Instagram</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO DIORAMA 3D PATAGÓNICO -->
+    <section class="hero-section" id="inicio">
+      <!-- Lienzo liviano de nieve patagónica dentro del Hero -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Rama con pájaro carpintero asomando desde el borde derecho -->
+      <div class="woodpecker-perch hero-woodpecker interactive-critter" data-critter="carpintero" data-say="¡Toc-toc! Del 16 al 27 hay talleres y sorpresas todos los días" role="button" tabindex="0" aria-label="Pájaro carpintero navideño interactivo: tocá para animar">
+        <img src="assets/carpintero-rama.png" alt="Pájaro carpintero patagónico con gorro navideño posado en una rama" width="430" height="286" fetchpriority="high" />
+        <div class="peck-notes" aria-hidden="true">
+          <svg class="note note-1" viewBox="0 0 24 24" width="18" height="18" fill="#FFD166"><path d="M12 2L14.3 9.2L22 9.5L15.9 14.1L18 21.5L12 17.1L6 21.5L8.1 14.1L2 9.5L9.7 9.2L12 2Z"/></svg>
+          <svg class="note note-2" viewBox="0 0 24 24" width="14" height="14" fill="#FFFFFF"><path d="M12 2L14.3 9.2L22 9.5L15.9 14.1L18 21.5L12 17.1L6 21.5L8.1 14.1L2 9.5L9.7 9.2L12 2Z"/></svg>
+        </div>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Columna de contenido (comienza directo con H1, sin etiquetas encima) -->
+        <div class="hero-copy">
+          <h1 class="hero-title">Mercado Navideño en Puerto San Carlos</h1>
+          <p class="hero-desc">
+            Del <strong>16 al 27 de diciembre</strong>, más de 100 emprendimientos de Bariloche nos reunimos frente al Lago Nahuel Huapi con creaciones hechas a mano, sabores patagónicos, talleres en familia y Papá Noel en vivo.
+          </p>
+
+          <!-- Datos clave del evento -->
+          <div class="hero-facts" role="list" aria-label="Información principal del evento">
+            <div class="fact-chip" role="listitem">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <div>
+                <strong>16 al 27 de Diciembre</strong>
+                <span>12 días de feria navideña</span>
+              </div>
+            </div>
+            <div class="fact-chip" role="listitem">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <div>
+                <strong>De 10:00 a 21:00 hs</strong>
+                <span>Entrada libre y gratuita</span>
+              </div>
+            </div>
+            <div class="fact-chip" role="listitem">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <strong>Puerto San Carlos</strong>
+                <span>San Carlos de Bariloche</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cuenta regresiva / Estado en vivo -->
+          <div class="countdown-bar" id="countdown-bar" aria-live="polite">
+            <span class="countdown-label" id="countdown-label">Falta para abrir las puertas:</span>
+            <div class="countdown-units" id="countdown-units">
+              <div class="cd-unit"><strong id="cd-days">14</strong><small>días</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><strong id="cd-hours">00</strong><small>hs</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><strong id="cd-mins">00</strong><small>min</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><strong id="cd-secs">00</strong><small>seg</small></div>
+            </div>
+          </div>
+
+          <!-- Dos CTAs contrastantes -->
+          <div class="hero-ctas">
+            <a href="#agenda" class="btn-live-cta btn-hero-primary">
+              <span class="dotlive" aria-hidden="true"></span>
+              <span>Ver agenda y talleres</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#emprendimientos" class="btn-secondary-solid btn-hero-secondary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+              <span>Ver +100 emprendimientos</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Escenario ilustrado 3D interactivo -->
+        <div class="hero-visual" id="hero-diorama">
+          <div class="diorama-stage">
+            <!-- Halo cálido detrás del árbol -->
+            <div class="tree-aura" aria-hidden="true"></div>
+
+            <!-- Corona circular emblemática Mercado Navideño -->
+            <div class="floating-wreath-seal" aria-hidden="true">
+              <svg viewBox="0 0 140 140" width="112" height="112" fill="none">
+                <circle cx="70" cy="70" r="60" fill="rgba(169, 16, 30, 0.88)" stroke="#FFD166" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <circle cx="70" cy="70" r="52" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <text x="70" y="54" text-anchor="middle" fill="#FFD166" font-family="Outfit, sans-serif" font-weight="800" font-size="12" letter-spacing="2.5">EDICIÓN</text>
+                <text x="70" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Paytone One, sans-serif" font-size="24">2026</text>
+                <text x="70" y="100" text-anchor="middle" fill="#D9F99D" font-family="Outfit, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.4">BARILOCHE</text>
+              </svg>
+            </div>
+
+            <!-- Árbol de Navidad 3D -->
+            <div class="stage-item stage-tree interactive-critter" data-depth="0.14" data-critter="arbol" data-say="¡Brillamos todas las tardes frente al lago Nahuel Huapi!" role="button" tabindex="0" aria-label="Árbol de Navidad iluminado: tocá para hacer brillar sus luces">
+              <img src="assets/arbol-navidad.png" alt="Árbol de Navidad 3D con estrella dorada y guirnalda de luces cálidas" width="380" height="475" fetchpriority="high" />
+            </div>
+
+            <!-- Zorro Navideño caminando con pila de regalos -->
+            <div class="stage-item stage-fox interactive-critter" data-depth="0.28" data-critter="zorro" data-say="¡Llevo regalos únicos hechos por manos barilochenses!" role="button" tabindex="0" aria-label="Zorro colorado navideño con regalos: tocá para saludar">
+              <img src="assets/zorro-regalos.png" alt="Zorro patagónico con gorro y bufanda roja llevando tres regalos navideños" width="310" height="305" fetchpriority="high" />
+            </div>
+
+            <!-- Grupo de regalos coloridos al pie del árbol -->
+            <div class="stage-item stage-gifts interactive-critter" data-depth="0.22" data-critter="regalos" data-say="¡Más de 100 puestos para elegir el regalo ideal!" role="button" tabindex="0" aria-label="Regalos navideños coloridos: tocá para abrir magia">
+              <img src="assets/regalos-grupo.png" alt="Grupo de cajas de regalos navideños con moños de colores" width="235" height="235" />
+            </div>
+
+            <!-- Ciervito con luces asomando alegre -->
+            <div class="stage-item stage-deer-mini interactive-critter" data-depth="0.32" data-critter="ciervo" data-say="¡Te esperamos en Puerto San Carlos con entrada libre!" role="button" tabindex="0" aria-label="Ciervito navideño con guirnalda de luces: tocá para encender">
+              <img src="assets/ciervo-luces.png" alt="Ciervito patagónico sonriente envuelto en lucecitas navideñas" width="215" height="200" />
+            </div>
+
+            <!-- Burbuja de diálogo interactiva de los personajes -->
+            <div class="critter-speech" id="hero-speech" role="status" aria-live="polite">
+              Tocá cualquier personaje para ver su saludo navideño
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Montañas y colinas paper-cut estilo Bariloche -->
+      <div class="hero-hills" aria-hidden="true">
+        <svg viewBox="0 0 1440 150" preserveAspectRatio="none" class="hills-svg">
+          <path d="M0,96 C220,30 430,128 740,74 C1020,24 1240,95 1440,48 L1440,150 L0,150 Z" fill="#3E5823" opacity="0.92"></path>
+          <path d="M0,114 C280,68 560,142 900,92 C1150,55 1320,108 1440,86 L1440,150 L0,150 Z" fill="#234F2B"></path>
+          <path d="M0,134 C360,104 720,148 1120,118 C1280,106 1380,124 1440,120 L1440,150 L0,150 Z" fill="#0A361C"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. CINTA CONTINUA INFINITA (BULLETPROOF TICKER) -->
+    <div class="ticker" aria-label="Destacados del Mercado Navideño">
+      <div class="ticker-track">
+        <!-- Grupo 1 -->
+        <div class="ticker-group">
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#FFD166" aria-hidden="true"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            16 AL 27 DE DICIEMBRE
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#9BCA34" aria-hidden="true"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            PUERTO SAN CARLOS · BARILOCHE
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#FFD166" aria-hidden="true"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            MÁS DE 100 EMPRENDIMIENTOS LOCALES
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#9BCA34" aria-hidden="true"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            DE 10:00 A 21:00 HS
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#FFD166" aria-hidden="true"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            ENTRADA LIBRE Y GRATUITA
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#9BCA34" aria-hidden="true"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            TALLERES, MÚSICA Y PAPÁ NOEL EN VIVO
+          </span>
+        </div>
+        <!-- Grupo 2: Clon exacto para loop infinito -->
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#FFD166"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            16 AL 27 DE DICIEMBRE
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#9BCA34"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            PUERTO SAN CARLOS · BARILOCHE
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#FFD166"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            MÁS DE 100 EMPRENDIMIENTOS LOCALES
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#9BCA34"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            DE 10:00 A 21:00 HS
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#FFD166"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            ENTRADA LIBRE Y GRATUITA
+          </span>
+          <span class="ticker-card">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="#9BCA34"><path d="M12 2L14.6 9.4L22.4 9.6L16.2 14.3L18.4 21.8L12 17.3L5.6 21.8L7.8 14.3L1.6 9.6L9.4 9.4L12 2Z"/></svg>
+            TALLERES, MÚSICA Y PAPÁ NOEL EN VIVO
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. EL MERCADO Y PUERTO SAN CARLOS (Banda luminosa crema/blanca inspirada en la sección blanca del sitio Canva) -->
+    <section class="about-section" id="el-mercado">
+      <div class="container">
+        <div class="about-top-grid">
+          <div class="about-text reveal-on-scroll">
+            <h2>La Navidad en Bariloche se vive apoyando lo nuestro</h2>
+            <p class="lead-p">
+              Durante doce días corridos, <strong>Puerto San Carlos</strong> se transforma en un paseo navideño techado con vista directa al Lago Nahuel Huapi y la Cordillera.
+            </p>
+            <p>
+              Vas a encontrar el regalo ideal para estas fiestas creado con dedicación por manos barilochenses: cerámica artesanal, sabores patagónicos que enamoran, decoración navideña para llenar tu casa de luz, tejidos de autor, juguetes de madera y propuestas pensadas para toda la familia.
+            </p>
+
+            <div class="puerto-highlight-card">
+              <div class="puerto-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+                  <path d="M6 36L24 14L42 36H6Z" fill="#B82028" opacity="0.14"/>
+                  <path d="M8 36L24 16L40 36" stroke="#A9101E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M18 36V27H30V36" stroke="#2D5A27" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 41C10 39 16 43 24 41C32 39 38 43 44 41" stroke="#2B7A9B" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="puerto-card-info">
+                <h3>Centro Municipal Puerto San Carlos</h3>
+                <p>Un salón amplio, cálido y techado a pasos del Centro Cívico (Juan Manuel de Rosas 71), ideal para recorrer con comodidad de <strong>10:00 a 21:00 hs</strong> sin preocuparte por el viento.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escena interactiva del Ciervito iluminado -->
+          <div class="deer-showcase reveal-on-scroll">
+            <div class="deer-card" id="deer-card">
+              <div class="deer-glow-ring" aria-hidden="true"></div>
+              <img src="assets/ciervo-luces.png" alt="Ciervito navideño con guirnalda de luces encendidas" class="deer-hero-img" width="380" height="353" loading="lazy" />
+              <div class="deer-card-footer">
+                <div class="deer-stat">
+                  <strong>+100</strong>
+                  <span>Emprendimientos locales reunidos</span>
+                </div>
+                <button type="button" class="btn-deer-glow" id="btn-deer-glow">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                  </svg>
+                  <span>Hacer brillar las luces</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrusel / Grilla de Rubros (CSS Scroll Snap en móvil, 3 columnas en desktop) -->
+        <div class="rubros-block reveal-on-scroll">
+          <h2>Qué vas a encontrar en los puestos</h2>
+          <p class="section-sub">Deslizá o recorré las propuestas creadas por productoras, artesanos y diseñadores de nuestra región.</p>
+
+          <div class="snap-slider-track rubros-grid" aria-label="Rubros del Mercado Navideño">
+            <article class="snap-slider-card rubro-card">
+              <div class="rubro-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 21h8M12 17v4M7 4h10l1 7a6 6 0 0 1-12 0l1-7z"/>
+                </svg>
+              </div>
+              <h3>Cerámica y Vajilla de Autor</h3>
+              <p>Tazas, cuencos, piezas ilustradas con flora y fauna andina y objetos únicos horneados en talleres locales.</p>
+            </article>
+
+            <article class="snap-slider-card rubro-card">
+              <div class="rubro-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c2.5 0 4.5 2 4.5 4.5 0 1.4-.6 2.6-1.6 3.5a5 5 0 0 1 3.1 4.6c0 2.9-2.7 5.4-6 5.4s-6-2.5-6-5.4a5 5 0 0 1 3.1-4.6C8.1 10.1 7.5 8.9 7.5 7.5 7.5 5 9.5 3 12 3z"/>
+                </svg>
+              </div>
+              <h3>Sabores Patagónicos</h3>
+              <p>Chocolatería artesanal, pan dulces caseros, galletas de jengibre, dulces de frutos rojos, tés y blends del sur.</p>
+            </article>
+
+            <article class="snap-slider-card rubro-card">
+              <div class="rubro-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 19 13 14 13 20 21 4 21 10 13 5 13 12 2"/>
+                </svg>
+              </div>
+              <h3>Deco Navideña y Velas</h3>
+              <p>Coronas botánicas, adornos pintados a mano para el arbolito, pesebres artesanales y velas de soja aromáticas.</p>
+            </article>
+
+            <article class="snap-slider-card rubro-card">
+              <div class="rubro-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+                </svg>
+              </div>
+              <h3>Tejidos, Textil y Marroquinería</h3>
+              <p>Hilados patagónicos, telar mapuche y contemporáneo, carteras en cuero, indumentaria sustentable y accesorios.</p>
+            </article>
+
+            <article class="snap-slider-card rubro-card">
+              <div class="rubro-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="8" width="18" height="12" rx="2"/>
+                  <path d="M12 8V4M8 4h8M7 14h.01M17 14h.01M10 17h4"/>
+                </svg>
+              </div>
+              <h3>Juguetes de Madera y Apego</h3>
+              <p>Juegos didácticos en maderas nobles, muñecos tejidos al crochet, títeres y regalos llenos de imaginación.</p>
+            </article>
+
+            <article class="snap-slider-card rubro-card">
+              <div class="rubro-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3>Biocosmética, Arte y Papelería</h3>
+              <p>Jabones y ungüentos con rosa mosqueta y lavanda, encuadernación artesanal, origami y láminas ilustradas.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transición curva hacia Agenda Verde Bosque -->
+      <div class="section-wave wave-to-green" aria-hidden="true">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path d="M0,45 C320,105 680,-10 1080,55 C1260,84 1370,40 1440,28 L1440,100 L0,100 Z" fill="#0E4D28"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. AGENDA DEL 16 AL 27 DE DICIEMBRE (Verde bosque patagónico estilo navidadenbariloche.com.ar/#agenda + talleres estilo Canva) -->
+    <section class="agenda-section" id="agenda">
+      <!-- Decoración flotante de regalos y carpintero -->
+      <div class="agenda-floating-gifts interactive-critter" data-critter="regalos-agenda" data-say="¡Todas las actividades y visitas a Papá Noel son gratuitas!" role="button" tabindex="0" aria-label="Regalos navideños animados">
+        <img src="assets/regalos-grupo.png" alt="Regalos coloridos decorativos" width="190" height="190" loading="lazy" />
+      </div>
+
+      <div class="container">
+        <div class="agenda-header reveal-on-scroll">
+          <h2>Agenda del 16 al 27 de diciembre</h2>
+          <p>Talleres creativos para las infancias, visitas de Papá Noel para recibir tu cartita, música en vivo y propuestas gratuitas todos los días en Puerto San Carlos.</p>
+        </div>
+
+        <!-- Filtros rápidos de agenda -->
+        <div class="filter-bar agenda-filters reveal-on-scroll" role="tablist" aria-label="Filtrar actividades de la agenda">
+          <button type="button" class="filter-btn active" data-agenda-filter="all" role="tab" aria-selected="true">Toda la agenda</button>
+          <button type="button" class="filter-btn" data-agenda-filter="papanoel" role="tab" aria-selected="false">Papá Noel y Cartitas</button>
+          <button type="button" class="filter-btn" data-agenda-filter="talleres" role="tab" aria-selected="false">Talleres Creativos</button>
+          <button type="button" class="filter-btn" data-agenda-filter="familia" role="tab" aria-selected="false">Infancias y Música</button>
+          <button type="button" class="filter-btn" data-agenda-filter="especiales" role="tab" aria-selected="false">24 al 27 de Dic</button>
+        </div>
+
+        <!-- Listado cronológico de días (poblado y filtrable con JS, con contenido inicial SEO/accesible) -->
+        <div class="agenda-timeline" id="agenda-timeline">
+          <!-- Martes 16 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="familia especiales">
+            <div class="agenda-day-header">
+              <div class="day-number">16</div>
+              <div class="day-meta">
+                <h3>Martes 16 de Diciembre</h3>
+                <span>Apertura oficial del Mercado Navideño</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="especiales">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  10:00 - 21:00
+                </span>
+                <div class="event-detail">
+                  <strong>¡Comienza el Mercado Navideño en Bariloche!</strong>
+                  <span>Apertura de los más de 100 stands de emprendimientos locales frente al lago.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+              <div class="agenda-row" data-cat="familia">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  18:30 - 20:00
+                </span>
+                <div class="event-detail">
+                  <strong>Bienvenida musical navideña al atardecer</strong>
+                  <span>Ensamble acústico local para inaugurar los doce días de encuentro.</span>
+                </div>
+                <span class="venue-label">Salón Principal</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Miércoles 17 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres">
+            <div class="agenda-day-header">
+              <div class="day-number">17</div>
+              <div class="day-meta">
+                <h3>Miércoles 17 de Diciembre</h3>
+                <span>Feria abierta de 10:00 a 21:00 hs</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="talleres">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  16:00 - 17:00
+                </span>
+                <div class="event-detail">
+                  <strong>Taller: Hacé tus Figuras Navideñas</strong>
+                  <span>Espacio creativo gratuito para armar adornos y llevarlos directo al arbolito de casa.</span>
+                </div>
+                <span class="venue-label">Espacio Talleres</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Jueves 18 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="familia papanoel">
+            <div class="agenda-day-header">
+              <div class="day-number">18</div>
+              <div class="day-meta">
+                <h3>Jueves 18 de Diciembre</h3>
+                <span>Feria abierta de 10:00 a 21:00 hs</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="familia">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  17:30 - 18:30
+                </span>
+                <div class="event-detail">
+                  <strong>Ronda de Cuentos de Invierno y Navidad en el Bosque</strong>
+                  <span>Narración interactiva con personajes de la fauna patagónica para chicas y chicos.</span>
+                </div>
+                <span class="venue-label">Mirador del Lago</span>
+              </div>
+              <div class="agenda-row" data-cat="papanoel">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  17:00 - 21:00
+                </span>
+                <div class="event-detail">
+                  <strong>Circuito Navideño: La Casa de Papá Noel y Aldea Navideña</strong>
+                  <span>Complementá tu paseo a solo 4 cuadras con fotos y duendes en el Centro Cívico.</span>
+                </div>
+                <span class="venue-label">Centro Cívico</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Viernes 19 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="papanoel familia talleres">
+            <div class="agenda-day-header">
+              <div class="day-number">19</div>
+              <div class="day-meta">
+                <h3>Viernes 19 de Diciembre</h3>
+                <span>Feria abierta de 10:00 a 21:00 hs</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="papanoel">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  14:30 - 16:30
+                </span>
+                <div class="event-detail">
+                  <strong>Conocé a Papá Noel y entregale tu cartita</strong>
+                  <span>Vení en familia a sacarte una foto y dejar tus deseos en el buzón navideño del puerto.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+              <div class="agenda-row" data-cat="familia">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  14:30 - 16:30
+                </span>
+                <div class="event-detail">
+                  <strong>Pintamos Caritas Navideñas</strong>
+                  <span>Maquillaje artístico con renos, estrellas, copos de nieve y brillitos.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+              <div class="agenda-row" data-cat="talleres">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  18:00 - 19:00
+                </span>
+                <div class="event-detail">
+                  <strong>Taller para Pintar Adornos Navideños en Tela</strong>
+                  <span>Intervención textil artesanal con materiales incluidos.</span>
+                </div>
+                <span class="venue-label">Espacio Talleres</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sábado 20 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="papanoel talleres familia">
+            <div class="agenda-day-header">
+              <div class="day-number">20</div>
+              <div class="day-meta">
+                <h3>Sábado 20 de Diciembre</h3>
+                <span>Feria abierta de 10:00 a 21:00 hs</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="papanoel">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  14:30 - 16:30
+                </span>
+                <div class="event-detail">
+                  <strong>Conocé a Papá Noel y Pintamos Caritas</strong>
+                  <span>Tarde de fotos, buzón de deseos y maquillaje artístico para las infancias.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+              <div class="agenda-row" data-cat="talleres">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  14:30 - 15:30
+                </span>
+                <div class="event-detail">
+                  <strong>¡Taller Pomponcitos Navideños!</strong>
+                  <span>Creación con lanas patagónicas de colores para decorar el hogar.</span>
+                </div>
+                <span class="venue-label">Espacio Talleres</span>
+              </div>
+              <div class="agenda-row" data-cat="talleres">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  18:00 - 19:00
+                </span>
+                <div class="event-detail">
+                  <strong>¡Taller de Juegos Teatrales!</strong>
+                  <span>Expresión, movimiento y risas coordinado por docentes locales.</span>
+                </div>
+                <span class="venue-label">Salón Principal</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Domingo 21 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres familia">
+            <div class="agenda-day-header">
+              <div class="day-number">21</div>
+              <div class="day-meta">
+                <h3>Domingo 21 de Diciembre</h3>
+                <span>Feria abierta de 10:00 a 21:00 hs</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="talleres">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  17:30 - 18:30
+                </span>
+                <div class="event-detail">
+                  <strong>Taller para Jugar con Burbujas Gigantes</strong>
+                  <span>Encuentro lúdico frente al lago para llenar la tarde de burbujas gigantes.</span>
+                </div>
+                <span class="venue-label">Deck Exterior</span>
+              </div>
+              <div class="agenda-row" data-cat="familia">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  19:30 - 20:30
+                </span>
+                <div class="event-detail">
+                  <strong>Villancicos y Coro Andino en Vivo</strong>
+                  <span>Repertorio coral navideño en el salón vidriado del puerto.</span>
+                </div>
+                <span class="venue-label">Salón Principal</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lunes 22 y Martes 23 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres familia papanoel">
+            <div class="agenda-day-header">
+              <div class="day-number">22·23</div>
+              <div class="day-meta">
+                <h3>Lunes 22 y Martes 23 de Diciembre</h3>
+                <span>Previas de Nochebuena · 10:00 a 21:00 hs</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="talleres">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  Lun 22 · 18:00
+                </span>
+                <div class="event-detail">
+                  <strong>Pintamos Caritas (16:00 hs) + Taller Adornos en Tela (18:00 hs)</strong>
+                  <span>Doble propuesta creativa mientras elegís los regalos para el arbolito.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+              <div class="agenda-row" data-cat="papanoel">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  Mar 23 · 11:00
+                </span>
+                <div class="event-detail">
+                  <strong>Taller Pintá tus Adornos (11:00 hs) + Última entrega de cartitas a Papá Noel (16:00 hs)</strong>
+                  <span>Despedimos a Papá Noel antes de que salga a repartir regalos por Bariloche.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Miércoles 24 y Jueves 25 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="especiales familia">
+            <div class="agenda-day-header">
+              <div class="day-number">24·25</div>
+              <div class="day-meta">
+                <h3>Miércoles 24 y Jueves 25 de Diciembre</h3>
+                <span>Nochebuena y Paseo de Navidad</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="especiales">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  24 Dic · 10 a 16 hs
+                </span>
+                <div class="event-detail">
+                  <strong>Especial Víspera de Nochebuena</strong>
+                  <span>Jornada diurna para buscar los últimos regalos artesanales y delicias para la mesa navideña.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+              <div class="agenda-row" data-cat="especiales">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  25 Dic · 16 a 21 hs
+                </span>
+                <div class="event-detail">
+                  <strong>Tarde de Navidad frente al Lago</strong>
+                  <span>Paseo distendido en familia con puestos abiertos, chocolates y vistas al Nahuel Huapi.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Viernes 26 y Sábado 27 -->
+          <article class="agenda-day-block reveal-on-scroll" data-categories="especiales familia">
+            <div class="agenda-day-header">
+              <div class="day-number">26·27</div>
+              <div class="day-meta">
+                <h3>Viernes 26 y Sábado 27 de Diciembre</h3>
+                <span>Últimos días y Gran Cierre · 10:00 a 21:00 hs</span>
+              </div>
+            </div>
+            <div class="agenda-events">
+              <div class="agenda-row" data-cat="familia">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  Vie 26 · 18:30
+                </span>
+                <div class="event-detail">
+                  <strong>Encuentro de Emprendedores y Música Patagónica</strong>
+                  <span>Ideal para residentes y turistas que disfrutan el fin de semana largo en la ciudad.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+              <div class="agenda-row" data-cat="especiales">
+                <span class="time-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  Sáb 27 · 19:30
+                </span>
+                <div class="event-detail">
+                  <strong>Gran Cierre del Mercado Navideño y Sorteo de Canastas Locales</strong>
+                  <span>Despedida musical al atardecer celebrando el trabajo emprendedor de Bariloche.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Nota del encendido diario en Centro Cívico -->
+        <div class="civico-banner reveal-on-scroll">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <p>
+            <strong>Para seguir el paseo a las 21:45 hs:</strong> al salir de Puerto San Carlos, caminá 4 cuadras hasta el <strong>Centro Cívico</strong> para vivir el tradicional <em>Encendido del Árbol Gigante y las luces de Navidad</em> todas las noches.
+          </p>
+        </div>
+      </div>
+
+      <!-- Transición hacia sección Roja Emprendimientos -->
+      <div class="section-wave wave-to-red" aria-hidden="true">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path d="M0,30 C410,105 920,-12 1440,58 L1440,100 L0,100 Z" fill="#A9101E"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 5. EMPRENDIMIENTOS QUE PARTICIPAN (+100 marcas locales, grilla de 3 columnas en celular) -->
+    <section class="makers-section" id="emprendimientos">
+      <div class="container">
+        <div class="makers-top">
+          <div class="makers-heading reveal-on-scroll">
+            <h2>Emprendimientos que participan</h2>
+            <p>Más de 100 proyectos locales creados en Bariloche. Buscá por nombre o filtrá por rubro para descubrir quiénes forman parte del mercado.</p>
+          </div>
+
+          <div class="fox-banner-figure reveal-on-scroll interactive-critter" data-critter="zorro-makers" data-say="¡Cada compra apoya directamente a una familia emprendedora de Bariloche!" role="button" tabindex="0" aria-label="Zorro navideño con regalos de emprendedores">
+            <img src="assets/zorro-regalos.png" alt="Zorro patagónico cargando regalos de emprendimientos locales" width="210" height="207" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Controles de búsqueda y filtro -->
+        <div class="makers-controls reveal-on-scroll">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="maker-search" placeholder="Buscar emprendimiento (ej. Cholita, Witral, chocolate, cerámica)..." aria-label="Buscar emprendimiento por nombre o rubro" />
+          </div>
+
+          <div class="filter-bar maker-filters" role="group" aria-label="Filtrar emprendimientos por categoría">
+            <button type="button" class="filter-btn active" data-maker-cat="all">Todos (<span id="count-all">102</span>)</button>
+            <button type="button" class="filter-btn" data-maker-cat="Cerámica y Deco">Cerámica y Deco</button>
+            <button type="button" class="filter-btn" data-maker-cat="Sabores">Sabores</button>
+            <button type="button" class="filter-btn" data-maker-cat="Textil y Tejidos">Textil y Tejidos</button>
+            <button type="button" class="filter-btn" data-maker-cat="Madera y Juguetes">Madera y Juguetes</button>
+            <button type="button" class="filter-btn" data-maker-cat="Arte y Papelería">Arte y Papelería</button>
+            <button type="button" class="filter-btn" data-maker-cat="Biocosmética">Biocosmética</button>
+          </div>
+        </div>
+
+        <!-- Grilla adaptable (3 columnas cómodas en móviles pequeños, 4-5 en desktop) -->
+        <div class="makers-grid" id="makers-grid" aria-live="polite"></div>
+
+        <div class="makers-more-wrap" id="makers-more-wrap">
+          <button type="button" class="btn-secondary-solid" id="btn-toggle-makers">
+            <span>Ver los 102 emprendimientos completos</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ESCRIBILE TU CARTITA A PAPÁ NOEL + DESEOS (Inspirado en navidadenbariloche.com.ar/#carta) -->
+    <section class="letter-section" id="cartita">
+      <div class="container">
+        <div class="letter-header reveal-on-scroll">
+          <h2>Querido Papá Noel, acá van mis deseos desde Bariloche</h2>
+          <p>En Bariloche los deseos viajan entre montañas y lagos. Dejá tu cartita digital para compartir tus buenos deseos y vení también a entregarla en mano en Puerto San Carlos.</p>
+        </div>
+
+        <div class="postcard-stage reveal-on-scroll">
+          <!-- Árbol decorativo izquierda -->
+          <div class="postcard-side-char left-char" aria-hidden="true">
+            <img src="assets/arbol-navidad.png" alt="" width="240" height="300" loading="lazy" />
+          </div>
+
+          <!-- Postal estilo correo aéreo navideño -->
+          <div class="airmail-card">
+            <div class="airmail-inner">
+              <div class="postcard-top-bar">
+                <div class="postmark">
+                  <span class="postmark-city">CORREO NAVIDEÑO · BARILOCHE</span>
+                  <span class="postmark-code">PUERTO SAN CARLOS · CP 8400</span>
+                </div>
+                <div class="stamp-box" aria-hidden="true">
+                  <svg viewBox="0 0 48 56" width="44" height="52" fill="none">
+                    <rect x="2" y="2" width="44" height="52" rx="4" fill="#A9101E" stroke="#FFD166" stroke-width="2" stroke-dasharray="3 2"/>
+                    <polygon points="24 11 35 28 28 28 37 41 11 41 20 28 13 28 24 11" fill="#9BCA34"/>
+                    <circle cx="24" cy="10" r="3" fill="#FFD166"/>
+                    <text x="24" y="50" text-anchor="middle" fill="#FFFFFF" font-size="6.5" font-family="Outfit, sans-serif" font-weight="700">PATAGONIA</text>
+                  </svg>
+                </div>
+              </div>
+
+              <form id="santa-form" class="santa-form" novalidate>
+                <div class="postcard-recipient">PARA: PAPÁ NOEL · BUZÓN DE PUERTO SAN CARLOS</div>
+
+                <div class="form-row">
+                  <label for="wish-name">DE:</label>
+                  <input type="text" id="wish-name" name="name" maxlength="40" placeholder="Tu nombre y barrio o ciudad..." required />
+                </div>
+
+                <div class="form-row form-row-message">
+                  <label for="wish-text" class="sr-only">Tu deseo navideño</label>
+                  <textarea id="wish-text" name="wish" rows="3" maxlength="140" placeholder="Querido Papá Noel, en estas fiestas deseo..." required></textarea>
+                  <div class="char-counter"><span id="char-left">140</span> caracteres disponibles</div>
+                </div>
+
+                <div class="postcard-actions">
+                  <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                  <button type="submit" class="btn-live-cta btn-send-wish">
+                    <span class="dotlive" aria-hidden="true"></span>
+                    <span>Enviar cartita al buzón</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Ciervito decorativo derecha -->
+          <div class="postcard-side-char right-char" aria-hidden="true">
+            <img src="assets/ciervo-luces.png" alt="" width="235" height="218" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Carrusel de Mensajes y Deseos (CSS Scroll Snap) -->
+        <div class="wishes-wall reveal-on-scroll">
+          <div class="wishes-wall-head">
+            <h3>Mensajes que ya llegaron al arbolito</h3>
+            <div class="slider-nav-btns">
+              <button type="button" class="slider-arrow" id="wishes-prev" aria-label="Ver mensajes anteriores">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="slider-arrow" id="wishes-next" aria-label="Ver mensajes siguientes">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="snap-slider-track wishes-track" id="wishes-track" aria-live="polite">
+            <article class="snap-slider-card wish-card">
+              <p class="wish-quote">“Deseo que todas las familias de Bariloche pasen una Nochebuena hermosa y llena de abrazos frente al lago.”</p>
+              <span class="wish-author">VALENTINA · BARRIO MELIPAL</span>
+            </article>
+            <article class="snap-slider-card wish-card">
+              <p class="wish-quote">“Querido Papá Noel, este año quiero un juego de madera del mercado y mucha nieve en el Catedral el próximo invierno.”</p>
+              <span class="wish-author">MATEO (7 AÑOS) · BARILOCHE</span>
+            </article>
+            <article class="snap-slider-card wish-card">
+              <p class="wish-quote">“Mucho trabajo y alegría para todos los emprendedores que crean cosas tan lindas con sus manos todo el año.”</p>
+              <span class="wish-author">LUCÍA Y MARTÍN · DINA HUAPI</span>
+            </article>
+            <article class="snap-slider-card wish-card">
+              <p class="wish-quote">“Vinimos de viaje a conocer la Patagonia en diciembre y nos enamoramos de la feria en el puerto. ¡Felices fiestas!”</p>
+              <span class="wish-author">FAMILIA GÓMEZ · ROSARIO</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. UBICACIÓN E INFORMACIÓN ÚTIL: PUERTO SAN CARLOS -->
+    <section class="location-section" id="ubicacion">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-info reveal-on-scroll">
+            <h2>Cómo llegar a Puerto San Carlos</h2>
+            <p class="location-intro">
+              Estamos sobre la costa del Lago Nahuel Huapi, a solo 400 metros hacia el oeste del Centro Cívico de San Carlos de Bariloche.
+            </p>
+
+            <div class="info-cards-stack">
+              <div class="info-item-card">
+                <div class="info-svg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Dirección exacta</h3>
+                  <p>Centro Municipal de Arte, Ciencia y Tecnología · <strong>Juan Manuel de Rosas 71 (Puerto San Carlos)</strong>, Bariloche.</p>
+                </div>
+              </div>
+
+              <div class="info-item-card">
+                <div class="info-svg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Días y horarios</h3>
+                  <p>Del <strong>16 al 27 de diciembre</strong> de <strong>10:00 a 21:00 hs</strong> (24/12 de 10 a 16 hs y 25/12 de 16 a 21 hs).</p>
+                </div>
+              </div>
+
+              <div class="info-item-card">
+                <div class="info-svg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Entrada libre, techado y accesible</h3>
+                  <p>Ingreso 100% libre y gratuito. Salón cubierto, acceso con rampa y líneas de transporte urbano sobre Av. Bustillo / J. M. de Rosas (líneas 10, 20, 21, 50 y 51).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-ctas">
+              <a href="https://www.google.com/maps/search/?api=1&query=Puerto+San+Carlos+Bariloche" target="_blank" rel="noopener noreferrer" class="btn-live-cta">
+                <span class="dotlive" aria-hidden="true"></span>
+                <span>Abrir ubicación en Google Maps</span>
+              </a>
+              <a href="https://www.instagram.com/sec.produccionyempleo/" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>@sec.produccionyempleo</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap reveal-on-scroll">
+            <div class="illustrated-map-card">
+              <svg viewBox="0 0 560 420" class="bariloche-map-svg" role="img" aria-label="Mapa ilustrado de Puerto San Carlos sobre la costa del Lago Nahuel Huapi, a 4 cuadras del Centro Cívico de Bariloche">
+                <!-- Lago Nahuel Huapi -->
+                <rect x="0" y="0" width="560" height="215" fill="#1C6E8C"/>
+                <path d="M0,155 C120,142 240,168 370,152 C450,142 510,156 560,148 L560,215 L0,215 Z" fill="#2382A4" opacity="0.7"/>
+                <!-- Ondas del lago -->
+                <path d="M48,66 C68,60 88,72 108,66 M210,94 C232,88 252,100 274,94 M395,58 C417,52 437,64 459,58" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <text x="42" y="42" fill="rgba(255,255,255,0.88)" font-family="Outfit, sans-serif" font-weight="800" font-size="14" letter-spacing="2">LAGO NAHUEL HUAPI</text>
+
+                <!-- Cordillera al norte -->
+                <path d="M0,30 L65,6 L125,28 L198,2 L268,26 L342,8 L420,28 L495,5 L560,24 L560,0 L0,0 Z" fill="#134E66" opacity="0.55"/>
+
+                <!-- Costa y Muelle de Puerto San Carlos -->
+                <path d="M0,192 C110,178 215,186 310,202 C405,218 485,205 560,196 L560,420 L0,420 Z" fill="#F4EFE4"/>
+                <path d="M0,192 C110,178 215,186 310,202 C405,218 485,205 560,196" stroke="#D5C8B2" stroke-width="6" fill="none"/>
+
+                <!-- Muelle histórico en el lago -->
+                <path d="M188,186 L188,118 L206,118 L206,186" fill="#C9965B" stroke="#8C5E2A" stroke-width="2.5"/>
+                <circle cx="197" cy="116" r="6" fill="#FFD166"/>
+
+                <!-- Parques costeros -->
+                <ellipse cx="120" cy="235" rx="75" ry="26" fill="#CBE3B3"/>
+                <ellipse cx="430" cy="242" rx="88" ry="28" fill="#CBE3B3"/>
+
+                <!-- Trazado vial Av. Bustillo / Juan Manuel de Rosas / Mitre -->
+                <path d="M0,268 Q195,250 385,282 T560,296" stroke="#FFFFFF" stroke-width="18" fill="none"/>
+                <path d="M0,268 Q195,250 385,282 T560,296" stroke="#E0D6C5" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+                <path d="M385,282 L372,420 M210,262 L198,420 M458,290 L560,342" stroke="#FFFFFF" stroke-width="12" fill="none"/>
+
+                <text x="72" y="262" fill="#5A5250" font-family="Outfit, sans-serif" font-weight="700" font-size="11.5">Av. Juan Manuel de Rosas</text>
+
+                <!-- Sendero peatonal de 4 cuadras entre Centro Cívico y Puerto -->
+                <path d="M202,216 Q305,232 412,262" stroke="#A9101E" stroke-width="3.5" stroke-dasharray="6 5" fill="none"/>
+                <rect x="256" y="216" width="110" height="24" rx="12" fill="#0E4D28"/>
+                <text x="311" y="232" text-anchor="middle" fill="#FFD166" font-family="Outfit, sans-serif" font-weight="800" font-size="11">4 CUADRAS A PIE</text>
+
+                <!-- Punto de referencia: Centro Cívico -->
+                <g transform="translate(418, 265)">
+                  <circle cx="0" cy="0" r="14" fill="#0E4D28" stroke="#FFFFFF" stroke-width="3"/>
+                  <polygon points="0,-7 6,4 -6,4" fill="#FFD166"/>
+                  <rect x="-52" y="20" width="104" height="26" rx="8" fill="#FFFFFF" stroke="#0E4D28" stroke-width="1.5"/>
+                  <text x="0" y="37" text-anchor="middle" fill="#0E4D28" font-family="Outfit, sans-serif" font-weight="800" font-size="11.5">Centro Cívico</text>
+                </g>
+
+                <!-- PIN PRINCIPAL: PUERTO SAN CARLOS · MERCADO NAVIDEÑO -->
+                <g transform="translate(197, 198)">
+                  <circle cx="0" cy="0" r="30" fill="rgba(169, 16, 30, 0.2)"/>
+                  <path d="M0,-48 C-18,-48 -32,-34 -32,-16 C-32,8 0,34 0,34 C0,34 32,8 32,-16 C32,-34 18,-48 0,-48 Z" fill="#A9101E" stroke="#FFFFFF" stroke-width="3.5"/>
+                  <polygon points="0,-33 9,-18 3,-18 11,-6 -11,-6 -3,-18 -9,-18" fill="#FFD166"/>
+                </g>
+
+                <!-- Etiqueta destacada Puerto San Carlos -->
+                <g transform="translate(42, 318)">
+                  <rect x="0" y="0" width="312" height="74" rx="16" fill="#A9101E"/>
+                  <text x="20" y="30" fill="#FFD166" font-family="Outfit, sans-serif" font-weight="800" font-size="12" letter-spacing="1.2">SEDE DEL MERCADO NAVIDEÑO</text>
+                  <text x="20" y="54" fill="#FFFFFF" font-family="Paytone One, sans-serif" font-size="20">Puerto San Carlos · J. M. de Rosas 71</text>
+                </g>
+              </svg>
+
+              <div class="map-card-bar">
+                <span>Frente al muelle de Puerto San Carlos · Líneas 10, 20, 21, 50 y 51</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=Puerto+San+Carlos+Bariloche" target="_blank" rel="noopener noreferrer" class="map-bar-link">
+                  Cómo llegar en Maps →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. ESCENA ILUSTRADA DE CIERRE + FOOTER INSTITUCIONAL -->
+  <footer class="site-footer">
+    <!-- Banda escénica con personajes despidiendo al visitante -->
+    <div class="footer-diorama" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="footer-hills-svg">
+        <path d="M0,74 C290,18 620,104 980,46 C1210,10 1350,58 1440,38 L1440,120 L0,120 Z" fill="#185932"></path>
+        <path d="M0,96 C380,56 840,118 1440,76 L1440,120 L0,120 Z" fill="#0A361C"></path>
+      </svg>
+      <div class="container footer-critters-row">
+        <img src="assets/zorro-regalos.png" alt="" class="footer-char footer-fox" width="130" height="128" loading="lazy" />
+        <img src="assets/arbol-navidad.png" alt="" class="footer-char footer-tree" width="125" height="156" loading="lazy" />
+        <img src="assets/regalos-grupo.png" alt="" class="footer-char footer-gifts" width="110" height="110" loading="lazy" />
+        <img src="assets/ciervo-luces.png" alt="" class="footer-char footer-deer" width="120" height="112" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="container footer-main">
+      <div class="organizers-block">
+        <span class="organizers-title">Organizan y acompañan</span>
+        <div class="organizers-logos">
+          <!-- Emblema Municipio de San Carlos de Bariloche -->
+          <div class="org-badge">
+            <svg viewBox="0 0 44 44" width="40" height="40" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="19" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M11 28L19 16L25 24L30 18L35 28H11Z" fill="#FFFFFF" opacity="0.9"/>
+              <path d="M12 32C17 30 27 34 32 32" stroke="#9BCA34" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div class="org-name">
+              <strong>Municipio de Bariloche</strong>
+              <span>San Carlos de Bariloche</span>
+            </div>
+          </div>
+
+          <!-- Emblema Secretaría de Producción y Empleo -->
+          <a href="https://www.instagram.com/sec.produccionyempleo/" target="_blank" rel="noopener noreferrer" class="org-badge org-badge-link">
+            <svg viewBox="0 0 44 44" width="40" height="40" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="36" height="36" rx="9" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M15 30V14H24C27.3 14 29.5 16 29.5 19C29.5 22 27.3 24 24 24H19.5V30H15Z" fill="#FFD166"/>
+            </svg>
+            <div class="org-name">
+              <strong>Secretaría de Producción y Empleo</strong>
+              <span>@sec.produccionyempleo</span>
+            </div>
+          </a>
+
+          <!-- Articulación Navidad en Bariloche -->
+          <a href="https://navidadenbariloche.com.ar/" target="_blank" rel="noopener noreferrer" class="org-badge org-badge-link">
+            <svg viewBox="0 0 44 44" width="40" height="40" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="19" stroke="#9BCA34" stroke-width="2"/>
+              <polygon points="22 10 30 22 25 22 31 31 13 31 19 22 14 22 22 10" fill="#FFFFFF"/>
+            </svg>
+            <div class="org-name">
+              <strong>Navidad en Bariloche</strong>
+              <span>Agenda turística de la ciudad</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Mercado Navideño Bariloche · Puerto San Carlos · Del 16 al 27 de diciembre de 10 a 21 hs.</p>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#agenda">Agenda</a>
+          <a href="#emprendimientos">Emprendimientos</a>
+          <a href="https://www.instagram.com/sec.produccionyempleo/" target="_blank" rel="noopener noreferrer">Instagram Oficial</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTONES FLOTANTES (SIEMPRE VISIBLES DESDE LA CARGA INICIAL EN MÓVIL Y DESKTOP) -->
+  <div class="fab-stack" aria-label="Accesos rápidos flotantes">
+    <a href="#ubicacion" class="fab-secondary" aria-label="Cómo llegar a Puerto San Carlos">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </a>
+    <a href="https://www.instagram.com/sec.produccionyempleo/" target="_blank" rel="noopener noreferrer" class="fab-primary" aria-label="Consultar novedades en Instagram de Secretaría de Producción y Empleo">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <span class="fab-label">Consultas y Novedades</span>
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
