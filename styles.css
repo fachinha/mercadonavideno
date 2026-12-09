@@ -1670,6 +1670,11 @@ textarea {
   overflow: hidden;
 }
 
+.letter-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
 .letter-header {
   text-align: center;
   max-width: 720px;
