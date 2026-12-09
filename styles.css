@@ -1388,6 +1388,78 @@ textarea {
   white-space: nowrap;
 }
 
+/* Bloque destacado de Demostraciones de Oficios en Vivo (Deck Puerto San Carlos) */
+.oficios-day-block {
+  border-color: rgba(255, 209, 102, 0.42);
+  background: rgba(8, 46, 23, 0.72);
+}
+
+.day-number-gold {
+  background: var(--gold-warm);
+  color: #2A1600;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+}
+
+.oficios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.oficio-card {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.oficio-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-warm);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.oficio-card strong {
+  color: var(--gold-warm);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.oficio-card span {
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.oficio-card small {
+  color: #C7E8AC;
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+@media (max-width: 1024px) {
+  .oficios-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .oficios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .oficio-card {
+    padding: 0.75rem 0.8rem;
+  }
+}
+
 .civico-banner {
   margin-top: 2rem;
   padding: 1.15rem 1.4rem;
@@ -1546,11 +1618,27 @@ textarea {
   font-weight: 600;
   color: #FFE49E;
   opacity: 0.92;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maker-card-link {
+  cursor: pointer;
+}
+
+.maker-demo-tag {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #D9F99D;
+  line-height: 1.2;
 }
 
 .maker-ig-icon {
   flex-shrink: 0;
-  opacity: 0.85;
+  opacity: 0.9;
   color: var(--gold-warm);
 }
 

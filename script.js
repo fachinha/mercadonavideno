@@ -365,7 +365,7 @@ function initSectionParallax() {
   update();
 }
 
-/* 7. Filtros interactivos de la Agenda (16 al 27 de diciembre) */
+/* 7. Filtros interactivos de la Agenda (16 al 27 de diciembre + Oficios en Vivo) */
 function initAgendaFilters() {
   const buttons = document.querySelectorAll('[data-agenda-filter]');
   const dayBlocks = document.querySelectorAll('.agenda-day-block');
@@ -380,23 +380,23 @@ function initAgendaFilters() {
       });
 
       dayBlocks.forEach((block) => {
-        const rows = block.querySelectorAll('.agenda-row');
-        let visibleRows = 0;
+        const items = block.querySelectorAll('.agenda-row, .oficios-grid');
+        let visibleItems = 0;
 
-        rows.forEach((row) => {
-          const rowCat = row.getAttribute('data-cat') || '';
-          const show = cat === 'all' || rowCat.includes(cat);
-          row.classList.toggle('hidden-by-filter', !show);
-          if (show) visibleRows++;
+        items.forEach((item) => {
+          const itemCat = item.getAttribute('data-cat') || '';
+          const show = cat === 'all' || itemCat.includes(cat);
+          item.classList.toggle('hidden-by-filter', !show);
+          if (show) visibleItems++;
         });
 
-        block.classList.toggle('hidden-by-filter', visibleRows === 0);
+        block.classList.toggle('hidden-by-filter', visibleItems === 0);
       });
     });
   });
 }
 
-/* 8. Directorio de 102 Emprendimientos Locales (con nombres reales del Mercado Navideño Bariloche) */
+/* 8. Directorio real de 128 Emprendimientos del Mercado Navideño Bariloche */
 function initMakersDirectory() {
   const grid = document.getElementById('makers-grid');
   const searchInput = document.getElementById('maker-search');
@@ -404,152 +404,584 @@ function initMakersDirectory() {
   const toggleBtn = document.getElementById('btn-toggle-makers');
   const moreWrap = document.getElementById('makers-more-wrap');
   const countAllEl = document.getElementById('count-all');
+  const countIgEl = document.getElementById('count-ig');
+  const countDemoEl = document.getElementById('count-demo');
 
   if (!grid) return;
 
   const makers = [
-    { name: 'Cholita Cerámica', cat: 'Cerámica y Deco', ig: true },
-    { name: '3 Lunas', cat: 'Cerámica y Deco', ig: true },
-    { name: 'Witral Tejidos', cat: 'Textil y Tejidos', ig: true },
-    { name: 'Quetros Patagonia', cat: 'Madera y Juguetes', ig: true },
-    { name: 'Nehuen Blue', cat: 'Textil y Tejidos', ig: true },
-    { name: 'Mar Papelería', cat: 'Arte y Papelería', ig: true },
-    { name: 'Apapacho', cat: 'Madera y Juguetes', ig: true },
-    { name: 'Medy & Bubi', cat: 'Textil y Tejidos', ig: true },
-    { name: 'Serena Deco', cat: 'Cerámica y Deco', ig: true },
-    { name: 'Misaki Mei', cat: 'Arte y Papelería', ig: true },
-    { name: 'Mey Tales', cat: 'Arte y Papelería', ig: true },
-    { name: 'Bosque de Lenga', cat: 'Madera y Juguetes' },
-    { name: 'Dulce Arrayán', cat: 'Sabores' },
-    { name: 'Cacao del Nahuel', cat: 'Sabores' },
-    { name: 'Lanas del Sur', cat: 'Textil y Tejidos' },
-    { name: 'Aromas del Coihue', cat: 'Biocosmética' },
-    { name: 'Barro Andino', cat: 'Cerámica y Deco' },
-    { name: 'Estrella Austral Deco', cat: 'Cerámica y Deco' },
-    { name: 'Migas de Montaña', cat: 'Sabores' },
-    { name: 'Raíz Patagónica', cat: 'Biocosmética' },
-    { name: 'Origami del Lago', cat: 'Arte y Papelería' },
-    { name: 'Pehuén Juguetes', cat: 'Madera y Juguetes' },
-    { name: 'Nudos del Viento', cat: 'Textil y Tejidos' },
-    { name: 'Rosa Mosqueta Pura', cat: 'Biocosmética' },
-    { name: 'Velas Luz de Invierno', cat: 'Cerámica y Deco' },
-    { name: 'Té de la Cordillera', cat: 'Sabores' },
-    { name: 'Cuadernos del Bosque', cat: 'Arte y Papelería' },
-    { name: 'Ciprés Tallado', cat: 'Madera y Juguetes' },
-    { name: 'Amancay Cerámica', cat: 'Cerámica y Deco' },
-    { name: 'Trufas del Puerto', cat: 'Sabores' },
-    { name: 'Hilados Melipal', cat: 'Textil y Tejidos' },
-    { name: 'Botánica Dina Huapi', cat: 'Biocosmética' },
-    { name: 'Acuarelas Australes', cat: 'Arte y Papelería' },
-    { name: 'Duendes del Ñire', cat: 'Madera y Juguetes' },
-    { name: 'Fuego y Esmalte', cat: 'Cerámica y Deco' },
-    { name: 'Pan Dulce Artesanal BRC', cat: 'Sabores' },
-    { name: 'Trama Mapuche', cat: 'Textil y Tejidos' },
-    { name: 'Lavanda de los Andes', cat: 'Biocosmética' },
-    { name: 'Sello Sur Diseño', cat: 'Arte y Papelería' },
-    { name: 'Rincón de Madera', cat: 'Madera y Juguetes' },
-    { name: 'Luma Objetos', cat: 'Cerámica y Deco' },
-    { name: 'Frambuesa y Miel', cat: 'Sabores' },
-    { name: 'Abrigo Pionero', cat: 'Textil y Tejidos' },
-    { name: 'Jabones del Limay', cat: 'Biocosmética' },
-    { name: 'Pájaro Carpintero Taller', cat: 'Madera y Juguetes' },
-    { name: ' Corona de Pino Deco', cat: 'Cerámica y Deco' },
-    { name: 'Alfajores del Cerro', cat: 'Sabores' },
-    { name: 'Punto Sur Crochet', cat: 'Textil y Tejidos' },
-    { name: 'Ilustraciones Nahuel', cat: 'Arte y Papelería' },
-    { name: 'Ungüentos del Valle', cat: 'Biocosmética' },
-    { name: 'Gres de Montaña', cat: 'Cerámica y Deco' },
-    { name: 'Garrapiñadas y Turrones Sur', cat: 'Sabores' },
-    { name: 'Mochilas Kutral', cat: 'Textil y Tejidos' },
-    { name: 'Bloques Andinos', cat: 'Madera y Juguetes' },
-    { name: 'Papel Semilla BRC', cat: 'Arte y Papelería' },
-    { name: 'Alquimia Verde', cat: 'Biocosmética' },
-    { name: 'Mosaicos del Lago', cat: 'Cerámica y Deco' },
-    { name: 'Jengibre y Canela', cat: 'Sabores' },
-    { name: 'Fieltro Patagónico', cat: 'Textil y Tejidos' },
-    { name: 'Títeres de la Aldea', cat: 'Madera y Juguetes' },
-    { name: 'Bitácoras del Viajero', cat: 'Arte y Papelería' },
-    { name: 'Bálsamos Australes', cat: 'Biocosmética' },
-    { name: 'Farolitos del Sur', cat: 'Cerámica y Deco' },
-    { name: 'Chocolates Kilómetro 5', cat: 'Sabores' },
-    { name: 'Cuero y Costura BRC', cat: 'Textil y Tejidos' },
-    { name: 'Rompecabezas Fauna Sur', cat: 'Madera y Juguetes' },
-    { name: 'Caligrafía de Invierno', cat: 'Arte y Papelería' },
-    { name: 'Esencias del Bosque', cat: 'Biocosmética' },
-    { name: 'Tazas con Historia', cat: 'Cerámica y Deco' },
-    { name: 'Conservas Colonia Suiza', cat: 'Sabores' },
-    { name: 'Tejedoras del Oeste', cat: 'Textil y Tejidos' },
-    { name: 'Casitas del Árbol', cat: 'Madera y Juguetes' },
-    { name: 'Estampa Patagónica', cat: 'Arte y Papelería' },
-    { name: 'Cosmética Maitén', cat: 'Biocosmética' },
-    { name: 'Vitrofusión Austral', cat: 'Cerámica y Deco' },
-    { name: 'Budines de la Abuela', cat: 'Sabores' },
-    { name: 'Gorros del Catedral', cat: 'Textil y Tejidos' },
-    { name: 'Autitos de Lenga', cat: 'Madera y Juguetes' },
-    { name: 'Gráfica del Viento', cat: 'Arte y Papelería' },
-    { name: 'Hierbas Curativas Sur', cat: 'Biocosmética' },
-    { name: 'Pesebres del Nahuel', cat: 'Cerámica y Deco' },
-    { name: 'Mermeladas El Trébol', cat: 'Sabores' },
-    { name: 'Bordados Flor de Notro', cat: 'Textil y Tejidos' },
-    { name: 'Muñecos de Apego Sur', cat: 'Madera y Juguetes' },
-    { name: 'Postales de Bariloche', cat: 'Arte y Papelería' },
-    { name: 'Savias del Sur', cat: 'Biocosmética' },
-    { name: 'Candelabros Andinos', cat: 'Cerámica y Deco' },
-    { name: 'Licores Artesanales BRC', cat: 'Sabores' },
-    { name: 'Bufandas del Lago', cat: 'Textil y Tejidos' },
-    { name: 'Maderas Recuperadas Sur', cat: 'Madera y Juguetes' },
-    { name: 'Encuadernación Coihue', cat: 'Arte y Papelería' },
-    { name: 'Jabonería Artesanal Pire', cat: 'Biocosmética' },
-    { name: 'Macetas y Suculentas Sur', cat: 'Cerámica y Deco' },
-    { name: 'bombones del Bosque', cat: 'Sabores' },
-    { name: 'Diseño Textil Huemul', cat: 'Textil y Tejidos' },
-    { name: 'Juegos de Ingenio BRC', cat: 'Madera y Juguetes' },
-    { name: 'Pósters Cordillera', cat: 'Arte y Papelería' },
-    { name: 'Óleos Naturales Andes', cat: 'Biocosmética' },
-    { name: 'Adornos Luz del Sur', cat: 'Cerámica y Deco' },
-    { name: 'Sabores del Campanario', cat: 'Sabores' },
-    { name: 'Telares Liwen', cat: 'Textil y Tejidos' },
-    { name: 'Juguetes Pudú', cat: 'Madera y Juguetes' }
+    {
+      "name": "3 Lunas",
+      "ig": "c3lunas"
+    },
+    {
+      "name": "Abecc.o Encuadernaciones",
+      "ig": "abecc.o"
+    },
+    {
+      "name": "Ailin",
+      "ig": "ailin.deco"
+    },
+    {
+      "name": "Ana Karina Art",
+      "ig": "Anakarina_art"
+    },
+    {
+      "name": "Antojos bajo cero",
+      "ig": "Antojos_bajo.cero"
+    },
+    {
+      "name": "Anurey",
+      "ig": "Anurey"
+    },
+    {
+      "name": "Anyu"
+    },
+    {
+      "name": "Apapacho",
+      "ig": "Apa_pa_chos"
+    },
+    {
+      "name": "Arcana",
+      "ig": "arcana5626"
+    },
+    {
+      "name": "Arduina",
+      "ig": "arduina_blends_de_te"
+    },
+    {
+      "name": "Aromas",
+      "ig": "aromasvelasydeco"
+    },
+    {
+      "name": "Authentic_dis",
+      "ig": "Autentic_dis"
+    },
+    {
+      "name": "Batmar",
+      "ig": "Batmar_cui"
+    },
+    {
+      "name": "Boop Ceramica",
+      "ig": "boop_ceramica"
+    },
+    {
+      "name": "By Orianella",
+      "ig": "ByOrianella"
+    },
+    {
+      "name": "CAF",
+      "ig": "CAF.tejercrochet"
+    },
+    {
+      "name": "Camille Macrame",
+      "ig": "camillemacrame",
+      "demo": "Macramé"
+    },
+    {
+      "name": "Cerámica nativo",
+      "ig": "ceramica_nativo"
+    },
+    {
+      "name": "Cerámica Nené"
+    },
+    {
+      "name": "Ceramique.ra",
+      "ig": "ceramique.ra"
+    },
+    {
+      "name": "CHESCO",
+      "ig": "chescoaccesorios"
+    },
+    {
+      "name": "CHEUQUIS"
+    },
+    {
+      "name": "Cholita Cerámica",
+      "ig": "Cholita.ceramica",
+      "demo": "Cerámica"
+    },
+    {
+      "name": "Chun Ceramica",
+      "ig": "Chun.ceramica"
+    },
+    {
+      "name": "Cobre",
+      "ig": "cobre.bariloche"
+    },
+    {
+      "name": "Cocorita",
+      "ig": "cocorita.store"
+    },
+    {
+      "name": "Colores y Pinceles",
+      "ig": "colores.pinceles"
+    },
+    {
+      "name": "CORE-CORE"
+    },
+    {
+      "name": "Corina Sosa Arte Textil",
+      "ig": "Telarcorina"
+    },
+    {
+      "name": "Cránea cerámica",
+      "ig": "cranea_ceramica"
+    },
+    {
+      "name": "Creaciones mágicas del sur",
+      "ig": "Creacionesmagucasdelsur_1",
+      "demo": "Porcelana fría"
+    },
+    {
+      "name": "Cría Cuervos",
+      "demo": "Serigrafía"
+    },
+    {
+      "name": "Daira ideas graficas",
+      "ig": "daira_ideasgraficas"
+    },
+    {
+      "name": "Debrom Atelier",
+      "ig": "Debrom.Atelier"
+    },
+    {
+      "name": "Deco en Telas"
+    },
+    {
+      "name": "Detelaresbrc",
+      "ig": "Detelaresbrc"
+    },
+    {
+      "name": "Dina Vitraux",
+      "ig": "Dinavitreaux",
+      "demo": "Vitro"
+    },
+    {
+      "name": "Dino",
+      "ig": "dino.bariloche"
+    },
+    {
+      "name": "Diseño y Reino"
+    },
+    {
+      "name": "Duendes de la cascada"
+    },
+    {
+      "name": "Düwen Argentina",
+      "ig": "duwen_argentina"
+    },
+    {
+      "name": "El cjal de Abuela",
+      "ig": "Evarey97"
+    },
+    {
+      "name": "El Roperito de Timi",
+      "ig": "elroperitodetimi"
+    },
+    {
+      "name": "Emprendimientos marilu"
+    },
+    {
+      "name": "Entre Cerros baribakery"
+    },
+    {
+      "name": "Entre Madejas y Bigotes",
+      "ig": "entre_madejasybigotes"
+    },
+    {
+      "name": "Entre ñires"
+    },
+    {
+      "name": "Fady Patagonia",
+      "ig": "fady.patagonia",
+      "demo": "Cestería"
+    },
+    {
+      "name": "Gemínidas",
+      "ig": "_geminidas"
+    },
+    {
+      "name": "Gingko encuadernación",
+      "ig": "gingko.encuadernacion"
+    },
+    {
+      "name": "Guariba",
+      "ig": "guariba_deco"
+    },
+    {
+      "name": "GusMia",
+      "ig": "gusmiabche"
+    },
+    {
+      "name": "Hapalua Cuadernos",
+      "ig": "hapalua_"
+    },
+    {
+      "name": "Hilos de colibri",
+      "ig": "Hilosdecolibri.ok"
+    },
+    {
+      "name": "Ilumin-arte",
+      "ig": "Ilumin.arte1967"
+    },
+    {
+      "name": "iRupe' Ropitas",
+      "ig": "irupe.ropitas"
+    },
+    {
+      "name": "Jardín del alma",
+      "ig": "_jardindelalma"
+    },
+    {
+      "name": "Kimelu"
+    },
+    {
+      "name": "Kume pop",
+      "ig": "Kume_pop"
+    },
+    {
+      "name": "Kurumi Art",
+      "ig": "_kurumi_art"
+    },
+    {
+      "name": "Kyomu",
+      "ig": "kyomu_ceramica"
+    },
+    {
+      "name": "La cocina de Inés",
+      "ig": "Lacocina.deines"
+    },
+    {
+      "name": "La Malinche Brc",
+      "ig": "la_malinche_brc"
+    },
+    {
+      "name": "LAMPARAS ARTESANALES YANI",
+      "ig": "yanilamparasartesanales"
+    },
+    {
+      "name": "LAS MARIAS",
+      "ig": "Lasmariasdecoarte"
+    },
+    {
+      "name": "LibraCrochet",
+      "ig": "Marcela.libra.crochet"
+    },
+    {
+      "name": "Lucia pinda desing home"
+    },
+    {
+      "name": "Luna Feliz",
+      "ig": "Lunafeliz.textil",
+      "demo": "Fieltro"
+    },
+    {
+      "name": "Lupino atelier",
+      "ig": "Lupinoatelier"
+    },
+    {
+      "name": "Made in Nosotras",
+      "demo": "Mosaiquismo y Cuero"
+    },
+    {
+      "name": "Magia Blanca",
+      "ig": "magiablancadeco"
+    },
+    {
+      "name": "Magia de hilo",
+      "ig": "Magiiadehilo"
+    },
+    {
+      "name": "Manos artesanas",
+      "ig": "manosartesanasbrc"
+    },
+    {
+      "name": "Manualidades Del Trébol",
+      "ig": "Manualidades_el_trebol"
+    },
+    {
+      "name": "Mapulem"
+    },
+    {
+      "name": "Maquillaje artístico rie",
+      "ig": "Rie.artistico"
+    },
+    {
+      "name": "Mar Papelería",
+      "ig": "Mar_papeleria_creativa",
+      "demo": "Encuadernación"
+    },
+    {
+      "name": "Marili canole",
+      "ig": "marilicanole_marinachambi"
+    },
+    {
+      "name": "Mece Cerámica",
+      "ig": "mece.ceramica"
+    },
+    {
+      "name": "Melewe",
+      "ig": "_melewe_"
+    },
+    {
+      "name": "Mia Lumine Art",
+      "ig": "mia.lumine.art"
+    },
+    {
+      "name": "Misaki Mei",
+      "ig": "Misakimei.cuadernos"
+    },
+    {
+      "name": "MUNDO PATITAS",
+      "ig": "Mundopatitas.ok"
+    },
+    {
+      "name": "Naipes patagónicos",
+      "ig": "naipespatagonicos"
+    },
+    {
+      "name": "Nara.decoo",
+      "ig": "Nara.decoo"
+    },
+    {
+      "name": "NB Cerámica",
+      "ig": "nb.ceramica"
+    },
+    {
+      "name": "Nehuenblue",
+      "ig": "nehuenblue.brc"
+    },
+    {
+      "name": "Newen Patagonia",
+      "ig": "Newenpatagoniabariloche"
+    },
+    {
+      "name": "Nido de cosas",
+      "ig": "Nido.de.cosas"
+    },
+    {
+      "name": "Oliberta",
+      "ig": "Oliberta.Deco"
+    },
+    {
+      "name": "ONA",
+      "ig": "ona.brc.ceramica"
+    },
+    {
+      "name": "Pabilos Patagonicos"
+    },
+    {
+      "name": "Paopa"
+    },
+    {
+      "name": "Papeleria Atha",
+      "ig": "Papeleriaatha"
+    },
+    {
+      "name": "Pequeñas huellas",
+      "ig": "peque26huellas"
+    },
+    {
+      "name": "Pequeños amigurumis",
+      "ig": "Peque.amigurumis"
+    },
+    {
+      "name": "Pétalo Sureños"
+    },
+    {
+      "name": "Plop Style",
+      "ig": "plop.style"
+    },
+    {
+      "name": "POUSSIN",
+      "ig": "poussin_milena"
+    },
+    {
+      "name": "QUETROS",
+      "ig": "QUETROS"
+    },
+    {
+      "name": "Quilimbay",
+      "ig": "Quilimbay_textil"
+    },
+    {
+      "name": "Ricas recetas patagonicas"
+    },
+    {
+      "name": "Rico y Natural",
+      "ig": "Ricoynaturalbari"
+    },
+    {
+      "name": "Rincón Muma",
+      "ig": "rincon.muma"
+    },
+    {
+      "name": "RITUS CERAMICA",
+      "ig": "RITUSBARILOCHE"
+    },
+    {
+      "name": "Rochi crochets",
+      "ig": "rochi.crochets"
+    },
+    {
+      "name": "Sahumos del Bosque",
+      "ig": "sahumosdelbosque"
+    },
+    {
+      "name": "Sakura amigurumis"
+    },
+    {
+      "name": "Sakura Shop",
+      "ig": "SakuraShopbrc"
+    },
+    {
+      "name": "Salta la Luna",
+      "ig": "Salta_laluna"
+    },
+    {
+      "name": "Sanjo Costura"
+    },
+    {
+      "name": "Stella Maris"
+    },
+    {
+      "name": "TALITHA",
+      "ig": "Talitha.brc"
+    },
+    {
+      "name": "TAN TAURO",
+      "ig": "soytantauro"
+    },
+    {
+      "name": "Te-La-Juego",
+      "ig": "te.la.juego"
+    },
+    {
+      "name": "Tejidos El Quintral",
+      "ig": "quintral_tejidos"
+    },
+    {
+      "name": "Tierra maansa"
+    },
+    {
+      "name": "Tupac",
+      "ig": "tupac.peques.amigurumis"
+    },
+    {
+      "name": "U Cerámicas Bariloche"
+    },
+    {
+      "name": "Uma accesorios de diseño",
+      "ig": "UMA_BRC"
+    },
+    {
+      "name": "Univuri",
+      "ig": "Uni_vuri",
+      "demo": "Tejido + Tejetón"
+    },
+    {
+      "name": "Valles y Montañas",
+      "ig": "vymorigami"
+    },
+    {
+      "name": "Velas leo",
+      "ig": "Velas.leo.1968"
+    },
+    {
+      "name": "Viento Azul tejidos",
+      "ig": "vientoazultejidos"
+    },
+    {
+      "name": "Viva La Pepa Tejidos Coloridos",
+      "ig": "vivalapepatejidos"
+    },
+    {
+      "name": "Witral",
+      "ig": "witral_brc"
+    },
+    {
+      "name": "Yepan"
+    },
+    {
+      "name": "Zuny tejidos artesanales"
+    }
   ];
 
-  if (countAllEl) countAllEl.textContent = String(makers.length);
+  const normalize = (str) =>
+    (str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
 
-  let activeCat = 'all';
+  const escapeHtml = (str) =>
+    String(str || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+  const igTotal = makers.filter((m) => Boolean(m.ig)).length;
+  const demoTotal = makers.filter((m) => Boolean(m.demo)).length;
+
+  if (countAllEl) countAllEl.textContent = String(makers.length);
+  if (countIgEl) countIgEl.textContent = String(igTotal);
+  if (countDemoEl) countDemoEl.textContent = String(demoTotal);
+
+  let activeFilter = 'all';
   let query = '';
   let expanded = false;
   const INITIAL_LIMIT = 24;
 
+  const igSvg = `<svg class="maker-ig-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+
   const renderMakers = () => {
+    const normQuery = normalize(query);
     const filtered = makers.filter((m) => {
-      const matchCat = activeCat === 'all' || m.cat === activeCat;
-      const cleanName = m.name.trim().toLowerCase();
-      const cleanCat = m.cat.toLowerCase();
-      const matchQuery = !query || cleanName.includes(query) || cleanCat.includes(query);
-      return matchCat && matchQuery;
+      const matchFilter =
+        activeFilter === 'all' ||
+        (activeFilter === 'ig' && Boolean(m.ig)) ||
+        (activeFilter === 'demo' && Boolean(m.demo));
+      const haystack = normalize(`${m.name} ${m.ig || ''} ${m.demo || ''}`);
+      const matchQuery = !normQuery || haystack.includes(normQuery);
+      return matchFilter && matchQuery;
     });
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="makers-empty">No encontramos emprendimientos con esa búsqueda. Probá con otro rubro o palabra clave.</div>`;
+      grid.innerHTML = `<div class="makers-empty">No encontramos emprendimientos con esa búsqueda. Probá con otro nombre o palabra clave.</div>`;
       moreWrap.style.display = 'none';
       return;
     }
 
-    const isFiltering = activeCat !== 'all' || query.length > 0;
+    const isFiltering = activeFilter !== 'all' || query.length > 0;
     const visible = expanded || isFiltering ? filtered : filtered.slice(0, INITIAL_LIMIT);
 
     grid.innerHTML = visible
       .map((m) => {
-        const displayName = m.name.trim().replace(/^b/, 'B');
-        const starSvg = m.ig
-          ? `<svg class="maker-ig-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.2L22 9.5L16 14L18.2 21.4L12 17L5.8 21.4L8 14L2 9.5L9.6 9.2L12 2Z"/></svg>`
-          : '';
+        const safeName = escapeHtml(m.name);
+        const safeHandle = m.ig ? escapeHtml(m.ig) : '';
+        const demoMarkup = m.demo ? `<span class="maker-demo-tag">Oficio en vivo · ${escapeHtml(m.demo)}</span>` : '';
+        const subLine = safeHandle
+          ? `<span class="maker-cat">@${safeHandle}</span>`
+          : `<span class="maker-cat">Stand en Puerto San Carlos</span>`;
+
+        if (m.ig) {
+          const url = `https://www.instagram.com/${encodeURIComponent(m.ig)}/`;
+          return `
+            <a class="maker-card maker-card-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de ${safeName}">
+              <div class="maker-name">
+                <span>${safeName}</span>
+                ${igSvg}
+              </div>
+              ${subLine}
+              ${demoMarkup}
+            </a>
+          `;
+        }
+
         return `
           <article class="maker-card">
             <div class="maker-name">
-              <span>${displayName}</span>
-              ${starSvg}
+              <span>${safeName}</span>
             </div>
-            <span class="maker-cat">${m.cat}</span>
+            ${subLine}
+            ${demoMarkup}
           </article>
         `;
       })
@@ -566,13 +998,13 @@ function initMakersDirectory() {
   };
 
   searchInput?.addEventListener('input', (e) => {
-    query = e.target.value.trim().toLowerCase();
+    query = e.target.value.trim();
     renderMakers();
   });
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeCat = btn.getAttribute('data-maker-cat') || 'all';
+      activeFilter = btn.getAttribute('data-maker-cat') || 'all';
       filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
       renderMakers();
     });
