@@ -50,6 +50,10 @@ html {
   position: relative;
 }
 
+section[id] {
+  scroll-margin-top: 86px;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--ink-dark);
@@ -323,17 +327,17 @@ textarea {
 }
 
 /* ==========================================================================
-   LIVING BUTTONS & TACTILE MICROINTERACTIONS
+   BOTONES NAVIDEÑOS CON BRILLO CÁLIDO LENTO Y FEEDBACK TÁCTIL
    ========================================================================== */
 .btn-live-cta {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   color: #FFFFFF;
-  background: linear-gradient(120deg, #2D6A2E 0%, #5F8D23 35%, #88B62B 50%, #5F8D23 65%, #1E5224 100%);
+  background: linear-gradient(120deg, #165229 0%, #206B36 35%, #2D8242 50%, #206B36 65%, #124623 100%);
   background-size: 220% 100%;
-  box-shadow: 0 10px 26px -6px rgba(40, 102, 39, 0.72);
-  animation: liveFlow 4.2s ease-in-out infinite, liveGlow 2.8s ease-in-out infinite;
+  box-shadow: 0 10px 26px -6px rgba(14, 62, 30, 0.65), 0 0 0 1px rgba(255, 209, 102, 0.28);
+  animation: festiveDrift 9.5s ease-in-out infinite, candleGlow 6.2s ease-in-out infinite;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -343,9 +347,9 @@ textarea {
   font-weight: 800;
   font-size: 0.96rem;
   letter-spacing: 0.01em;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 209, 102, 0.52);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  transition: transform 0.22s ease, box-shadow 0.3s ease, border-color 0.25s ease;
 }
 
 .btn-header-cta {
@@ -358,47 +362,54 @@ textarea {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.65) 48%, rgba(255, 255, 255, 0.18) 55%, transparent 70%);
-  transform: translateX(-130%);
-  animation: liveSheen 3.4s ease-in-out infinite;
+  background: linear-gradient(108deg, transparent 32%, rgba(255, 234, 165, 0.42) 48%, rgba(255, 255, 255, 0.22) 54%, transparent 68%);
+  transform: translateX(-135%);
+  animation: festiveSheen 7.4s ease-in-out infinite;
 }
 
 .btn-live-cta:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 15px 34px -6px rgba(84, 146, 38, 0.88);
+  border-color: var(--gold-warm);
+  box-shadow: 0 14px 32px -6px rgba(14, 62, 30, 0.82), 0 0 22px -2px rgba(255, 209, 102, 0.52);
 }
 
 .btn-live-cta:active {
   transform: scale(0.96);
 }
 
+/* Estrellita navideña dorada con destello sereno */
 .dotlive {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #FFFFFF;
+  width: 12px;
+  height: 12px;
+  background: var(--gold-warm);
   display: inline-block;
   flex-shrink: 0;
-  animation: dotPulse 1.6s infinite;
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  animation: starTwinkle 4.4s ease-in-out infinite;
 }
 
-@keyframes liveFlow {
-  50% { background-position: 100% 0; }
+@keyframes festiveDrift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-@keyframes liveGlow {
-  50% { box-shadow: 0 13px 32px -4px rgba(127, 162, 49, 0.92); }
+@keyframes candleGlow {
+  0%, 100% {
+    box-shadow: 0 10px 24px -6px rgba(14, 62, 30, 0.62), 0 0 10px -2px rgba(255, 209, 102, 0.22);
+  }
+  50% {
+    box-shadow: 0 12px 28px -5px rgba(22, 82, 41, 0.78), 0 0 22px -2px rgba(255, 209, 102, 0.52);
+  }
 }
 
-@keyframes liveSheen {
-  0%, 55% { transform: translateX(-130%); }
-  85%, 100% { transform: translateX(130%); }
+@keyframes festiveSheen {
+  0%, 66% { transform: translateX(-135%); }
+  94%, 100% { transform: translateX(135%); }
 }
 
-@keyframes dotPulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.85); }
-  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(0.84) rotate(0deg); opacity: 0.78; }
+  50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
 }
 
 .btn-secondary-solid {
@@ -1048,26 +1059,23 @@ textarea {
   transform: scale(0.96);
 }
 
-/* Sección Roja Navideña de Rubros (empalme exacto arriba y abajo en #B81422) */
-.rubros-red-section {
+/* ==========================================================================
+   2. RUBROS DEL MERCADO (Sección Crema Nieve #FFFBF4 tras el Hero Rojo)
+   ========================================================================== */
+.rubros-cream-section {
   position: relative;
-  background-color: #B81422;
-  background-image:
-    linear-gradient(180deg, #B81422 0%, transparent 22%, transparent 78%, #B81422 100%),
-    radial-gradient(closest-side at 50% 50%, rgba(255, 209, 102, 0.1) 0%, transparent 85%);
-  color: #FFFFFF;
-  padding: 3rem 0 2.6rem;
+  background-color: #FFFBF4;
+  color: var(--ink-dark);
+  padding: 2.8rem 0 2.6rem;
 }
 
-.rubros-red-section .rubros-block h2 {
-  color: #FFFFFF;
-}
-
-.rubros-red-section .section-sub {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 1.05rem;
-  max-width: 62ch;
-  margin-bottom: 1.8rem;
+.rubros-cream-section .rubros-block h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+  line-height: 1.14;
+  color: var(--red-main);
+  margin-bottom: 0.75rem;
 }
 
 .section-sub {
@@ -1087,15 +1095,15 @@ textarea {
   background: var(--cream-card);
   border-radius: var(--radius-md);
   padding: 1.55rem 1.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 18px 38px -12px rgba(55, 4, 10, 0.36);
+  border: 1px solid rgba(30, 26, 26, 0.08);
+  box-shadow: var(--shadow-soft);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .rubro-card:hover {
   transform: translateY(-4px);
-  border-color: var(--gold-warm);
-  box-shadow: 0 22px 44px -10px rgba(42, 3, 8, 0.5);
+  border-color: rgba(169, 16, 30, 0.34);
+  box-shadow: 0 18px 38px -10px rgba(169, 16, 30, 0.16);
 }
 
 .rubro-icon {
@@ -1137,12 +1145,11 @@ textarea {
   --pd-p: 0;
 }
 
-.pd-hero-to-cream  { background-color: #9E0E1B; }
-.pd-cream-to-red   { background-color: #FFFBF4; }
-.pd-red-to-green   { background-color: #B81422; }
-.pd-green-to-red   { background-color: #0A3A1E; }
-.pd-red-to-pine    { background-color: #8E0B16; }
-.pd-pine-to-cream  { background-color: #124525; }
+.pd-hero-to-cream   { background-color: #9E0E1B; }
+.pd-cream-to-green  { background-color: #FFFBF4; }
+.pd-green-to-red    { background-color: #0A3A1E; }
+.pd-red-to-pine     { background-color: #8E0B16; }
+.pd-pine-to-cream   { background-color: #124525; }
 .pd-cream-to-footer { background-color: #FFFBF4; }
 
 .pd-layer {
@@ -2109,20 +2116,21 @@ textarea {
   height: 52px;
   padding: 0 1.15rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #258039 0%, #529E27 50%, #258039 100%);
+  background: linear-gradient(125deg, #165229 0%, #24763B 50%, #165229 100%);
   background-size: 200% 100%;
   color: #FFFFFF;
   font-weight: 800;
   font-size: 0.9rem;
-  border: 2px solid rgba(255, 255, 255, 0.38);
+  border: 2px solid rgba(255, 209, 102, 0.55);
   box-shadow: 0 12px 28px rgba(10, 42, 18, 0.52);
-  animation: liveFlow 4s ease-in-out infinite;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: festiveDrift 9.5s ease-in-out infinite, candleGlow 6.2s ease-in-out infinite;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .fab-primary:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 16px 34px rgba(10, 42, 18, 0.68);
+  border-color: var(--gold-warm);
+  box-shadow: 0 16px 34px rgba(10, 42, 18, 0.68), 0 0 20px -2px rgba(255, 209, 102, 0.48);
 }
 
 .fab-primary:active {
