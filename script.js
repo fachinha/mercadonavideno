@@ -129,47 +129,61 @@ function initCountdown() {
   setInterval(tick, 1000);
 }
 
-/* 4. Nieve patagónica suave y eficiente dentro del Hero (respeta reduced-motion) */
+/* 4. Nieve patagónica suave y eficiente en Hero y Cartita a Papá Noel (respeta reduced-motion) */
 function initSnowfall() {
-  const canvas = document.getElementById('snow-canvas');
-  const hero = document.querySelector('.hero-section');
-  if (!canvas || !hero) return;
+  const canvases = Array.from(document.querySelectorAll('.snow-canvas'));
+  if (canvases.length === 0) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const ctx = canvas.getContext('2d');
-  let width = (canvas.width = hero.clientWidth || window.innerWidth);
-  let height = (canvas.height = hero.clientHeight || 720);
-  let heroVisible = true;
+  const layers = canvases
+    .map((canvas) => {
+      const host = canvas.parentElement;
+      if (!host) return null;
+      const ctx = canvas.getContext('2d');
+      const width = (canvas.width = host.clientWidth || window.innerWidth);
+      const height = (canvas.height = host.clientHeight || 720);
+      const count = width < 640 ? 22 : 42;
+      const flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 1.1,
+        vy: Math.random() * 0.65 + 0.35,
+        vx: (Math.random() - 0.5) * 0.38,
+        phase: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.48 + 0.22
+      }));
+      return { canvas, host, ctx, width, height, flakes, visible: true };
+    })
+    .filter(Boolean);
+
+  if (layers.length === 0) return;
 
   if ('IntersectionObserver' in window) {
-    const heroObs = new IntersectionObserver((entries) => {
-      heroVisible = entries[0]?.isIntersecting ?? true;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const layer = layers.find((l) => l.host === entry.target);
+        if (layer) layer.visible = entry.isIntersecting;
+      });
     });
-    heroObs.observe(hero);
+    layers.forEach((l) => obs.observe(l.host));
   }
-
-  const count = width < 640 ? 22 : 40;
-  const flakes = Array.from({ length: count }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    r: Math.random() * 2.5 + 1.1,
-    vy: Math.random() * 0.65 + 0.35,
-    vx: (Math.random() - 0.5) * 0.38,
-    phase: Math.random() * Math.PI * 2,
-    alpha: Math.random() * 0.45 + 0.2
-  }));
 
   window.addEventListener(
     'resize',
     () => {
-      width = canvas.width = hero.clientWidth || window.innerWidth;
-      height = canvas.height = hero.clientHeight || 720;
+      layers.forEach((l) => {
+        l.width = l.canvas.width = l.host.clientWidth || window.innerWidth;
+        l.height = l.canvas.height = l.host.clientHeight || 720;
+      });
     },
     { passive: true }
   );
 
   function render() {
-    if (heroVisible) {
+    for (let j = 0; j < layers.length; j++) {
+      const l = layers[j];
+      if (!l.visible) continue;
+      const { ctx, width, height, flakes } = l;
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
