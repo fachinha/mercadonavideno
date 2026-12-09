@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSnowfall();
   initInteractiveCritters();
   initHeroParallax();
+  initSectionParallax();
   initAgendaFilters();
   initMakersDirectory();
   initSantaPostcard();
@@ -319,6 +320,49 @@ function initHeroParallax() {
       { passive: true }
     );
   }
+}
+
+/* 6B. Separadores escénicos Parallax Rojo <-> Verde al subir y bajar (estilo Navidad en Bariloche) */
+function initSectionParallax() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const hero = document.querySelector('.hero-section');
+  const dividers = Array.from(document.querySelectorAll('[data-parallax-divider]'));
+  if (!hero && dividers.length === 0) return;
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight || 800;
+
+    if (hero) {
+      const heroProgress = Math.min(1, Math.max(0, window.scrollY / 620));
+      hero.style.setProperty('--hero-p', heroProgress.toFixed(4));
+    }
+
+    for (let i = 0; i < dividers.length; i++) {
+      const el = dividers[i];
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
+      const halfSpan = (vh + rect.height) * 0.5;
+      const centerDelta = vh * 0.5 - (rect.top + rect.height * 0.5);
+      const p = Math.max(-1, Math.min(1, centerDelta / halfSpan));
+      el.style.setProperty('--pd-p', p.toFixed(4));
+    }
+  };
+
+  const requestUpdate = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  update();
 }
 
 /* 7. Filtros interactivos de la Agenda (16 al 27 de diciembre) */
