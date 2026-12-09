@@ -1075,7 +1075,7 @@ textarea {
   font-size: clamp(1.9rem, 3.3vw, 2.75rem);
   line-height: 1.14;
   color: var(--red-main);
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.6rem;
 }
 
 .section-sub {
