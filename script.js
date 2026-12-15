@@ -1040,7 +1040,6 @@ function initSantaPostcard() {
   const charLeft = document.getElementById('char-left');
   const feedback = document.getElementById('form-feedback');
   const track = document.getElementById('wishes-track');
-  const toggleBtn = document.getElementById('wishes-toggle');
 
   if (!form || !track) return;
 
@@ -1151,14 +1150,6 @@ function initSantaPostcard() {
   };
 
   renderMarquee();
-
-  /* Botón pausar / reanudar carrusel */
-  toggleBtn?.addEventListener('click', () => {
-    const paused = track.classList.toggle('is-paused');
-    toggleBtn.setAttribute('aria-pressed', String(paused));
-    const label = toggleBtn.querySelector('span');
-    if (label) label.textContent = paused ? 'Reanudar carrusel' : 'Pausar carrusel';
-  });
 
   textInput?.addEventListener('input', () => {
     const remaining = 140 - textInput.value.length;
