@@ -1388,6 +1388,41 @@ textarea {
   white-space: nowrap;
 }
 
+.venue-label-form {
+  color: #D9F99D;
+  background: rgba(155, 202, 52, 0.16);
+  border-color: rgba(155, 202, 52, 0.42);
+}
+
+.venue-label-fee {
+  color: #FFE4D6;
+  background: rgba(207, 71, 55, 0.28);
+  border-color: rgba(255, 174, 158, 0.42);
+}
+
+.agenda-notes-box {
+  margin-top: 1.5rem;
+  padding: 1.05rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(6, 36, 18, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.agenda-notes-box strong {
+  color: var(--gold-warm);
+}
+
+.agenda-notes-box a {
+  color: #D9F99D;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* Bloque destacado de Demostraciones de Oficios en Vivo (Deck Puerto San Carlos) */
 .oficios-day-block {
   border-color: rgba(255, 209, 102, 0.42);
