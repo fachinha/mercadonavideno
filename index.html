@@ -840,51 +840,22 @@
           </div>
         </div>
 
-        <!-- Carrusel Bastón de Navidad Giratorio con Cartitas Reales adentro -->
-        <div class="wishes-wall reveal-on-scroll">
-          <div class="wishes-wall-head">
-            <h3>Cartitas que ya llegaron al arbolito</h3>
-          </div>
+        <!-- Encabezado del Carrusel Bastón de Navidad -->
+        <div class="wishes-wall-head reveal-on-scroll">
+          <h3>Cartitas que ya llegaron al arbolito</h3>
+        </div>
+      </div>
 
-          <div class="candy-cane-stage">
-            <!-- Curva característica del bastón de caramelo + moño dorado a la izquierda -->
-            <div class="candy-cane-hook" aria-hidden="true">
-              <svg viewBox="0 0 110 210" fill="none">
-                <defs>
-                  <pattern id="caneHookStripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-                    <rect width="28" height="28" fill="#FFFDF8"/>
-                    <rect width="12" height="28" fill="#D61C2B"/>
-                    <rect x="19" width="4" height="28" fill="#1B7A3E"/>
-                  </pattern>
-                  <linearGradient id="caneHookGloss" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
-                    <stop offset="45%" stop-color="rgba(255,255,255,0)"/>
-                    <stop offset="100%" stop-color="rgba(55,4,10,0.32)"/>
-                  </linearGradient>
-                </defs>
-                <path d="M108,34 L62,34 C28,34 18,62 18,96 C18,132 34,158 64,158 C84,158 92,144 92,130" stroke="url(#caneHookStripes)" stroke-width="26" stroke-linecap="round"/>
-                <path d="M108,34 L62,34 C28,34 18,62 18,96 C18,132 34,158 64,158 C84,158 92,144 92,130" stroke="url(#caneHookGloss)" stroke-width="26" stroke-linecap="round"/>
-                <path d="M104,26 L62,26 C34,26 24,52 24,84" stroke="rgba(255,255,255,0.58)" stroke-width="4.5" stroke-linecap="round"/>
-                <!-- Moño navideño dorado -->
-                <path d="M90,20 C76,8 66,24 84,34 C66,44 76,60 90,48" fill="#FFD166" stroke="#D98A16" stroke-width="2"/>
-                <path d="M98,20 C112,8 122,24 104,34 C122,44 112,60 98,48" fill="#FFD166" stroke="#D98A16" stroke-width="2"/>
-                <circle cx="94" cy="34" r="7.5" fill="#F4A922" stroke="#FFF4C2" stroke-width="2"/>
-              </svg>
-            </div>
+      <!-- Carrusel Bastón de Navidad a todo lo ancho de la página -->
+      <div class="candy-cane-carousel reveal-on-scroll" id="wishes-marquee" aria-label="Carrusel bastón de Navidad con cartitas a Papá Noel">
+        <!-- Franjas giratorias del bastón ocupando todo el ancho y el fondo -->
+        <div class="candy-cane-stripes" aria-hidden="true"></div>
+        <!-- Brillo cilíndrico 3D fijo sobre el bastón -->
+        <div class="candy-cane-gloss" aria-hidden="true"></div>
 
-            <!-- Cuerpo cilíndrico giratorio del Bastón de Navidad -->
-            <div class="candy-cane-carousel" id="wishes-marquee" aria-label="Carrusel bastón de Navidad con cartitas a Papá Noel">
-              <!-- Franjas de caramelo giratorias -->
-              <div class="candy-cane-stripes" aria-hidden="true"></div>
-              <!-- Brillo cilíndrico 3D fijo sobre las franjas -->
-              <div class="candy-cane-gloss" aria-hidden="true"></div>
-
-              <!-- Ventana interior del bastón donde viajan las cartitas -->
-              <div class="candy-cane-window">
-                <div class="wishes-marquee-track" id="wishes-track" aria-live="polite"></div>
-              </div>
-            </div>
-          </div>
+        <!-- Cartitas blancas deslizándose junto al giro del bastón -->
+        <div class="candy-cane-track-wrap">
+          <div class="wishes-marquee-track" id="wishes-track" aria-live="polite"></div>
         </div>
       </div>
     </section>

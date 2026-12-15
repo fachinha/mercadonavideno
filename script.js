@@ -1125,7 +1125,6 @@ function initSantaPostcard() {
     const num = String(idx + 1).padStart(2, '0');
     return `
       <article class="wish-card">
-        <div class="wish-airmail-top" aria-hidden="true"></div>
         <div class="wish-body">
           <div class="wish-meta-top">
             <span class="wish-postmark">BARILOCHE · CARTA N° ${num}</span>
