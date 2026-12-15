@@ -2541,10 +2541,6 @@ textarea {
     align-self: center;
   }
 
-  .wish-card {
-    flex: 0 0 calc(88% - 0.5rem);
-  }
-
   .parallax-divider {
     height: 185px;
   }
