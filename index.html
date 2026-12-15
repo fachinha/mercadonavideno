@@ -840,37 +840,19 @@
           </div>
         </div>
 
-        <!-- Carrusel de Mensajes y Deseos (CSS Scroll Snap) -->
+        <!-- Carrusel Navideño en Movimiento de Cartitas Reales -->
         <div class="wishes-wall reveal-on-scroll">
           <div class="wishes-wall-head">
-            <h3>Mensajes que ya llegaron al arbolito</h3>
-            <div class="slider-nav-btns">
-              <button type="button" class="slider-arrow" id="wishes-prev" aria-label="Ver mensajes anteriores">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button type="button" class="slider-arrow" id="wishes-next" aria-label="Ver mensajes siguientes">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
+            <h3>Cartitas que ya llegaron al arbolito</h3>
+            <button type="button" class="btn-marquee-toggle" id="wishes-toggle" aria-pressed="false">
+              <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Pausar carrusel</span>
+            </button>
           </div>
 
-          <div class="snap-slider-track wishes-track" id="wishes-track" aria-live="polite">
-            <article class="snap-slider-card wish-card">
-              <p class="wish-quote">“Deseo que todas las familias de Bariloche pasen una Nochebuena hermosa y llena de abrazos frente al lago.”</p>
-              <span class="wish-author">VALENTINA · BARRIO MELIPAL</span>
-            </article>
-            <article class="snap-slider-card wish-card">
-              <p class="wish-quote">“Querido Papá Noel, este año quiero un juego de madera del mercado y mucha nieve en el Catedral el próximo invierno.”</p>
-              <span class="wish-author">MATEO (7 AÑOS) · BARILOCHE</span>
-            </article>
-            <article class="snap-slider-card wish-card">
-              <p class="wish-quote">“Mucho trabajo y alegría para todos los emprendedores que crean cosas tan lindas con sus manos todo el año.”</p>
-              <span class="wish-author">LUCÍA Y MARTÍN · DINA HUAPI</span>
-            </article>
-            <article class="snap-slider-card wish-card">
-              <p class="wish-quote">“Vinimos de viaje a conocer la Patagonia en diciembre y nos enamoramos de la feria en el puerto. ¡Felices fiestas!”</p>
-              <span class="wish-author">FAMILIA GÓMEZ · ROSARIO</span>
-            </article>
+          <div class="wishes-marquee" id="wishes-marquee" aria-label="Carrusel navideño de cartitas a Papá Noel">
+            <div class="wishes-marquee-track" id="wishes-track" aria-live="polite"></div>
           </div>
         </div>
       </div>

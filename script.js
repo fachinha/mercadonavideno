@@ -1032,7 +1032,7 @@ function initMakersDirectory() {
   renderMakers();
 }
 
-/* 9. Postal interactiva a Papá Noel + Carrusel de Deseos */
+/* 9. Postal interactiva a Papá Noel + Carrusel Navideño Continuo de Cartitas Reales */
 function initSantaPostcard() {
   const form = document.getElementById('santa-form');
   const nameInput = document.getElementById('wish-name');
@@ -1040,33 +1040,125 @@ function initSantaPostcard() {
   const charLeft = document.getElementById('char-left');
   const feedback = document.getElementById('form-feedback');
   const track = document.getElementById('wishes-track');
-  const prevBtn = document.getElementById('wishes-prev');
-  const nextBtn = document.getElementById('wishes-next');
+  const toggleBtn = document.getElementById('wishes-toggle');
 
   if (!form || !track) return;
 
   const STORAGE_KEY = 'mercado_navideno_wishes_2026';
 
-  const escapeHtml = (str) =>
-    str.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const realLetters = [
+    {
+      name: 'Mateo',
+      wish: '¡Hola Papá Noel! Este año quiero dos sobres de cartas Pokémon y deseo que todos sean felices.'
+    },
+    {
+      name: 'Gaspar',
+      wish: 'Quiero Minecraft, medias de Among Us y Plantas vs. Zombies.'
+    },
+    {
+      name: 'Abril',
+      wish: 'Querido Papá Noel, este año aprendí muchas figuras en patín. ¿Te puedo pedir unos lápices de colores y muchas horas de juego?'
+    },
+    {
+      name: 'Tomás (perro)',
+      wish: 'Kiero jugetes.'
+    },
+    {
+      name: 'Elu',
+      wish: 'Querido Papá Noel, quiero una pelota y la Play 5.'
+    },
+    {
+      name: 'Victoria',
+      wish: 'Deseo que todos los niños sean felices y disfruten con sus familias.'
+    },
+    {
+      name: 'Juan',
+      wish: '¡Quiero muchos regalos y ver a Papá Noel en el puerto!'
+    },
+    {
+      name: 'Germán',
+      wish: 'Feliz Navidad, quiero un robot de Mazinger.'
+    },
+    {
+      name: 'Sofía',
+      wish: 'Para esta Navidad quiero mucho amor para mi familia, especialmente para mi mamita, mi abuela, mi abuelo y mis tíos que amo mucho. ¡Gracias por todo!'
+    },
+    {
+      name: 'Fotsi',
+      wish: 'Quiero la Play 5 con el GTA 6.'
+    },
+    {
+      name: 'Sharai',
+      wish: 'Querido Papá Noel, yo quiero para estas Navidades estar feliz y pasarla hermoso.'
+    },
+    {
+      name: 'Rita',
+      wish: 'Siempre soñé llevar a mis hijos a pasar una Navidad en Bariloche. Lo único que pido es que sean felices y que reine el amor, la unión y la paz.'
+    },
+    {
+      name: 'Thiago',
+      wish: 'Esta Navidad deseo pasarla como cuando era pequeño, volver a sentir esa magia y tal vez algún manga de regalo.'
+    },
+    {
+      name: 'Patricia',
+      wish: 'Esta Navidad deseo mucho amor y poder celebrar con una linda cena en familia en Bariloche.'
+    }
+  ];
 
-  const prependWishCard = (name, wish) => {
-    const card = document.createElement('article');
-    card.className = 'snap-slider-card wish-card';
-    card.innerHTML = `
-      <p class="wish-quote">“${escapeHtml(wish)}”</p>
-      <span class="wish-author">${escapeHtml(name.toUpperCase())}</span>
-    `;
-    track.prepend(card);
+  const escapeHtml = (str) =>
+    String(str || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+  const loadSaved = () => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
   };
 
-  /* Cargar deseos guardados localmente */
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    saved.forEach((item) => prependWishCard(item.name, item.wish));
-  } catch (_) {
-    /* ignore storage errors */
-  }
+  let allLetters = [...loadSaved().reverse(), ...realLetters];
+
+  const stampSvg = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><polygon points="12 3 18 13 14.5 13 19 20 5 20 9.5 13 6 13 12 3" fill="#9BCA34"/><circle cx="12" cy="3.5" r="2" fill="#FFD166"/></svg>`;
+  const starSvg = `<svg viewBox="0 0 24 24" width="14" height="14" fill="#F4A922" aria-hidden="true"><path d="M12 2L14.5 9.2L22 9.5L16 14.1L18.2 21.5L12 17.1L5.8 21.5L8 14.1L2 9.5L9.5 9.2L12 2Z"/></svg>`;
+
+  const buildCardHtml = (item, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    return `
+      <article class="wish-card">
+        <div class="wish-airmail-top" aria-hidden="true"></div>
+        <div class="wish-body">
+          <div class="wish-meta-top">
+            <span class="wish-postmark">BARILOCHE · CARTA N° ${num}</span>
+            <span class="wish-stamp" aria-hidden="true">${stampSvg}</span>
+          </div>
+          <p class="wish-quote">“${escapeHtml(item.wish)}”</p>
+          <div class="wish-footer">
+            <span class="wish-author">— ${escapeHtml(item.name)}</span>
+            ${starSvg}
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const renderMarquee = () => {
+    const cardsHtml = allLetters.map((item, idx) => buildCardHtml(item, idx)).join('');
+    track.innerHTML = `
+      <div class="wishes-group">${cardsHtml}</div>
+      <div class="wishes-group" aria-hidden="true">${cardsHtml}</div>
+    `;
+  };
+
+  renderMarquee();
+
+  /* Botón pausar / reanudar carrusel */
+  toggleBtn?.addEventListener('click', () => {
+    const paused = track.classList.toggle('is-paused');
+    toggleBtn.setAttribute('aria-pressed', String(paused));
+    const label = toggleBtn.querySelector('span');
+    if (label) label.textContent = paused ? 'Reanudar carrusel' : 'Pausar carrusel';
+  });
 
   textInput?.addEventListener('input', () => {
     const remaining = 140 - textInput.value.length;
@@ -1085,13 +1177,13 @@ function initSantaPostcard() {
     }
 
     feedback.classList.remove('is-error');
-    feedback.textContent = '¡Tu cartita ya está en el buzón navideño de Bariloche!';
+    feedback.textContent = '¡Tu cartita ya se sumó al carrusel navideño de Bariloche!';
 
-    prependWishCard(name, wish);
-    track.scrollTo({ left: 0, behavior: 'smooth' });
+    allLetters = [{ name, wish }, ...allLetters];
+    renderMarquee();
 
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const saved = loadSaved();
       saved.push({ name, wish });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(-15)));
     } catch (_) {
@@ -1103,13 +1195,5 @@ function initSantaPostcard() {
 
     form.reset();
     if (charLeft) charLeft.textContent = '140';
-  });
-
-  prevBtn?.addEventListener('click', () => {
-    track.scrollBy({ left: -320, behavior: 'smooth' });
-  });
-
-  nextBtn?.addEventListener('click', () => {
-    track.scrollBy({ left: 320, behavior: 'smooth' });
   });
 }

@@ -1883,92 +1883,238 @@ textarea {
   color: var(--red-main);
 }
 
-/* Muro de Deseos (CSS Scroll Snap) */
+/* Carrusel Navideño Continuo de Cartitas Reales */
 .wishes-wall-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
 }
 
 .wishes-wall-head h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   color: var(--gold-warm);
 }
 
-.slider-nav-btns {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.slider-arrow {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.1);
-  color: #FFFFFF;
+.btn-marquee-toggle {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  background: rgba(6, 32, 16, 0.58);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.84rem;
   cursor: pointer;
-  transition: transform 0.18s ease, background 0.2s ease;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.slider-arrow:hover {
+.btn-marquee-toggle:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 209, 102, 0.2);
+  border-color: var(--gold-warm);
 }
 
-.slider-arrow:active {
+.btn-marquee-toggle:active {
   transform: scale(0.96);
 }
 
-.wishes-track {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 0.4rem 0.2rem 0.8rem;
-}
-
-.wishes-track::-webkit-scrollbar {
+.btn-marquee-toggle .icon-play {
   display: none;
 }
 
+.btn-marquee-toggle[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
+.btn-marquee-toggle[aria-pressed="true"] .icon-play {
+  display: inline-block;
+}
+
+.wishes-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.85rem 0 1.25rem;
+}
+
+.wishes-marquee::before,
+.wishes-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wishes-marquee::before {
+  left: 0;
+  background: linear-gradient(to right, #124525 0%, transparent 100%);
+}
+
+.wishes-marquee::after {
+  right: 0;
+  background: linear-gradient(to left, #124525 0%, transparent 100%);
+}
+
+.wishes-marquee-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  animation: wishesLoop 72s linear infinite;
+  will-change: transform;
+}
+
+.wishes-marquee:hover .wishes-marquee-track,
+.wishes-marquee:focus-within .wishes-marquee-track,
+.wishes-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.wishes-group {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+  flex-shrink: 0;
+}
+
+@keyframes wishesLoop {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Tarjeta estilo cartita real de papel navideño */
 .wish-card {
-  flex: 0 0 calc(33.333% - 0.7rem);
-  min-width: 280px;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  background: rgba(5, 28, 14, 0.58);
-  border: 1px solid rgba(255, 209, 102, 0.38);
-  border-radius: var(--radius-md);
-  padding: 1.35rem 1.4rem;
+  width: 315px;
+  flex-shrink: 0;
+  background: #FFFDF7;
+  color: #2A1F1D;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 32px -10px rgba(4, 22, 10, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-1.1deg);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.wish-card:nth-child(even) {
+  transform: rotate(1.1deg);
+}
+
+.wish-card:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.02);
+  box-shadow: 0 22px 42px -10px rgba(0, 0, 0, 0.62);
+  z-index: 3;
+}
+
+.wish-airmail-top {
+  height: 7px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #C61D2B 0px,
+    #C61D2B 10px,
+    #FFFDF7 10px,
+    #FFFDF7 20px,
+    #1B6B3A 20px,
+    #1B6B3A 30px,
+    #FFFDF7 30px,
+    #FFFDF7 40px
+  );
+}
+
+.wish-body {
+  flex: 1;
+  padding: 1rem 1.2rem 1.15rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.9rem;
+  gap: 0.85rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(43, 122, 155, 0.11) 28px
+  );
+}
+
+.wish-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed rgba(169, 16, 30, 0.24);
+}
+
+.wish-postmark {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #6B5C58;
+  text-transform: uppercase;
+}
+
+.wish-stamp {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #A9101E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .wish-quote {
-  font-size: 0.98rem;
-  font-style: italic;
-  color: #FFFFFF;
-  line-height: 1.5;
+  font-family: var(--font-script);
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: #2A1F1D;
+  line-height: 1.28;
+}
+
+.wish-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(30, 26, 26, 0.08);
 }
 
 .wish-author {
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--gold-warm);
+  color: var(--red-main);
   text-transform: uppercase;
+}
+
+@media (max-width: 576px) {
+  .wish-card {
+    width: 268px;
+  }
+
+  .wish-quote {
+    font-size: 1.28rem;
+  }
+
+  .wishes-marquee::before,
+  .wishes-marquee::after {
+    width: 24px;
+  }
 }
 
 /* ==========================================================================
