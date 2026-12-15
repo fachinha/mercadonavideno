@@ -1915,33 +1915,29 @@ textarea {
     0 -14px 36px -12px rgba(3, 18, 8, 0.45);
 }
 
-/* Franjas diagonales de bastón girando en sincronía perfecta (dx = 96 * sqrt(2) = 135.7645px) */
+/* Franjas clásicas anchas rojo y blanco girando en sincronía perfecta (dx = 128 * sqrt(2) = 181.019px) */
 .candy-cane-stripes {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: calc(100% + 280px);
+  width: calc(100% + 380px);
   z-index: 1;
   pointer-events: none;
   background: repeating-linear-gradient(
     -45deg,
     #D61C2B 0px,
-    #D61C2B 34px,
-    #FFFDF8 34px,
-    #FFFDF8 62px,
-    #1B7A3E 62px,
-    #1B7A3E 72px,
-    #FFFDF8 72px,
-    #FFFDF8 96px
+    #D61C2B 64px,
+    #FFFDF9 64px,
+    #FFFDF9 128px
   );
-  animation: candyCaneSpin 2.8s linear infinite;
+  animation: candyCaneSpin 3.75s linear infinite;
   will-change: transform;
 }
 
 @keyframes candyCaneSpin {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-135.765px, 0, 0); }
+  100% { transform: translate3d(-181.019px, 0, 0); }
 }
 
 /* Brillo cilíndrico 3D sobre todo el bastón para que se sienta girando */
