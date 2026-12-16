@@ -489,8 +489,7 @@ function initMakersDirectory() {
     },
     {
       "name": "Camille Macrame",
-      "ig": "camillemacrame",
-      "demo": "Macramé"
+      "ig": "camillemacrame"
     },
     {
       "name": "Cerámica nativo",
@@ -512,8 +511,7 @@ function initMakersDirectory() {
     },
     {
       "name": "Cholita Cerámica",
-      "ig": "Cholita.ceramica",
-      "demo": "Cerámica"
+      "ig": "Cholita.ceramica"
     },
     {
       "name": "Chun Ceramica",
@@ -687,8 +685,7 @@ function initMakersDirectory() {
     },
     {
       "name": "Luna Feliz",
-      "ig": "Lunafeliz.textil",
-      "demo": "Fieltro"
+      "ig": "Lunafeliz.textil"
     },
     {
       "name": "Lupino atelier",
@@ -787,6 +784,10 @@ function initMakersDirectory() {
     },
     {
       "name": "Paopa"
+    },
+    {
+      "name": "Patagonia Woods",
+      "demo": "Carpintería"
     },
     {
       "name": "Papeleria Atha",
