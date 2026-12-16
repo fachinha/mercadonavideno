@@ -169,33 +169,25 @@ textarea {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  transition: transform 0.2s ease;
+  padding: 4px 0;
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .brand-logo:hover {
-  transform: translateY(-1px) scale(1.02);
+  transform: translateY(-1px) scale(1.03);
+  filter: drop-shadow(0 4px 12px rgba(255, 209, 102, 0.38));
 }
 
 .brand-logo:active {
   transform: scale(0.96);
 }
 
-.brand-logo-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #FFFDF8;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 209, 102, 0.72);
-  box-shadow: 0 6px 18px rgba(45, 4, 8, 0.28);
-}
-
 .brand-logo-img {
-  height: 50px;
+  height: 60px;
   width: auto;
   display: block;
   object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(45, 4, 8, 0.35));
 }
 
 .main-nav {
