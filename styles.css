@@ -169,51 +169,33 @@ textarea {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  color: #FFFFFF;
   transition: transform 0.2s ease;
 }
 
 .brand-logo:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.02);
 }
 
 .brand-logo:active {
   transform: scale(0.96);
 }
 
-.wreath-mark {
-  width: 46px;
-  height: 46px;
-  color: #FFFFFF;
-  flex-shrink: 0;
-  animation: wreathTwinkle 5s ease-in-out infinite;
+.brand-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFDF8;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 209, 102, 0.72);
+  box-shadow: 0 6px 18px rgba(45, 4, 8, 0.28);
 }
 
-@keyframes wreathTwinkle {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-
-.brand-upper {
-  font-weight: 800;
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.brand-script {
-  font-family: var(--font-script);
-  font-size: 1.65rem;
-  font-weight: 700;
-  color: var(--gold-warm);
-  margin-top: -2px;
+.brand-logo-img {
+  height: 50px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .main-nav {
