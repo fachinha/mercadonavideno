@@ -197,9 +197,84 @@
       </div>
     </div>
 
-    <!-- 2. RUBROS DEL MERCADO (Sección Crema Nieve #FFFBF4) -->
+    <!-- 2. SORTEO PRESENCIAL + RUBROS DEL MERCADO (Sección Crema Nieve #FFFBF4) -->
     <section class="rubros-cream-section" id="rubros">
       <div class="container">
+        <!-- Destacado: Sorteo Presencial ¡Comprá local y ganá! -->
+        <div class="sorteo-card reveal-on-scroll" id="sorteo" aria-labelledby="sorteo-title">
+          <div class="sorteo-sparkles" aria-hidden="true">
+            <svg class="sorteo-star star-1" viewBox="0 0 24 24" width="22" height="22" fill="#F4B93B"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            <svg class="sorteo-star star-2" viewBox="0 0 24 24" width="16" height="16" fill="#F4B93B"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            <svg class="sorteo-star star-3" viewBox="0 0 24 24" width="18" height="18" fill="#F4B93B"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+          </div>
+
+          <div class="sorteo-grid">
+            <div class="sorteo-visual">
+              <img
+                src="assets/zorro-regalos.png"
+                alt="Zorro patagónico con regalos del Sorteo Presencial del Mercado Navideño"
+                class="sorteo-fox-img interactive-critter"
+                data-say="Con tu compra en el Mercado Navideño participás del sorteo del lunes 21 por órdenes de compra."
+                width="320"
+                height="320"
+                loading="lazy"
+                tabindex="0"
+              />
+            </div>
+
+            <div class="sorteo-content">
+              <h2 id="sorteo-title">¡Comprá local y ganá!</h2>
+              <p class="sorteo-lead">
+                Con tus compras presenciales en el <strong>Mercado Navideño</strong> participás del <strong>Sorteo Presencial</strong> por órdenes de compra. <strong>Se sortea el lunes 21 de diciembre</strong> en Puerto San Carlos.
+              </p>
+
+              <div class="sorteo-prizes-box" aria-label="Premios del sorteo en órdenes de compra">
+                <div class="sorteo-prizes-header">Órdenes de compra</div>
+                <div class="sorteo-prizes-list">
+                  <div class="sorteo-prize-item">
+                    <span class="prize-rank">1° premio</span>
+                    <strong class="prize-amount prize-amount-first">$40.000</strong>
+                  </div>
+                  <div class="sorteo-prize-divider" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="#F4B93B"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                  </div>
+                  <div class="sorteo-prize-item">
+                    <span class="prize-rank">2° premio</span>
+                    <strong class="prize-amount prize-amount-second">$30.000</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sorteo-meta-row">
+                <div class="sorteo-meta-item">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span><strong>Sorteo:</strong> Lunes 21 de diciembre</span>
+                </div>
+                <div class="sorteo-meta-item">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 12v10H4V12"/>
+                    <path d="M2 7h20v5H2z"/>
+                    <path d="M12 22V7"/>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                  </svg>
+                  <span>Participás con tus compras en Puerto San Carlos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <svg class="sorteo-hills" viewBox="0 0 1200 95" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,58 C180,18 390,74 620,38 C850,4 1030,62 1200,34 L1200,95 L0,95 Z" fill="#4C7D29"/>
+            <path d="M0,74 C240,36 480,82 760,52 C980,28 1110,68 1200,56 L1200,95 L0,95 Z" fill="#2A5820"/>
+          </svg>
+        </div>
+
         <div class="rubros-block reveal-on-scroll">
           <h2>Qué vas a encontrar en los puestos</h2>
 
@@ -590,15 +665,26 @@
           </article>
 
           <!-- Lunes 21 -->
-          <article class="agenda-day-block reveal-on-scroll" data-categories="infancias caritas">
+          <article class="agenda-day-block reveal-on-scroll" data-categories="infancias caritas sorteo">
             <div class="agenda-day-header">
               <div class="day-number">21</div>
               <div class="day-meta">
                 <h3>Lunes 21 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Infancias (Turno Tarde)</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Infancias y Sorteo Presencial</span>
               </div>
             </div>
             <div class="agenda-events">
+              <div class="agenda-row agenda-row-sorteo" data-cat="sorteo">
+                <span class="time-pill time-pill-gold">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  Sorteo
+                </span>
+                <div class="event-detail">
+                  <strong>Sorteo Presencial: ¡Comprá local y ganá!</strong>
+                  <span>Participás con tus compras en el Mercado Navideño · 1° premio $40.000 y 2° premio $30.000 en órdenes de compra.</span>
+                </div>
+                <span class="venue-label">Puerto San Carlos</span>
+              </div>
               <div class="agenda-row" data-cat="infancias">
                 <span class="time-pill">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
