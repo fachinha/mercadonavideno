@@ -300,25 +300,25 @@
         <!-- Filtros rápidos de agenda -->
         <div class="filter-bar agenda-filters reveal-on-scroll" role="tablist" aria-label="Filtrar actividades de la agenda">
           <button type="button" class="filter-btn active" data-agenda-filter="all" role="tab" aria-selected="true">Toda la agenda</button>
-          <button type="button" class="filter-btn" data-agenda-filter="oficios" role="tab" aria-selected="false">Oficios en Vivo</button>
+          <button type="button" class="filter-btn" data-agenda-filter="adultos" role="tab" aria-selected="false">Talleres para Adultos (Deck)</button>
+          <button type="button" class="filter-btn" data-agenda-filter="infancias" role="tab" aria-selected="false">Talleres para las Infancias</button>
           <button type="button" class="filter-btn" data-agenda-filter="papanoel" role="tab" aria-selected="false">Papá Noel</button>
-          <button type="button" class="filter-btn" data-agenda-filter="talleres" role="tab" aria-selected="false">Talleres (con inscripción)</button>
           <button type="button" class="filter-btn" data-agenda-filter="caritas" role="tab" aria-selected="false">Pintamos Caritas y Coral</button>
         </div>
 
         <!-- Listado cronológico de días (poblado y filtrable con JS, con contenido inicial SEO/accesible) -->
         <div class="agenda-timeline" id="agenda-timeline">
-          <!-- Bloque Especial: Talleres y Demos de Oficios en el Deck del Puerto -->
-          <article class="agenda-day-block oficios-day-block reveal-on-scroll" id="oficios-deck" data-categories="oficios talleres">
+          <!-- Bloque Especial: Talleres y Demos de Oficios para Adultos en el Deck del Puerto -->
+          <article class="agenda-day-block oficios-day-block reveal-on-scroll" id="oficios-deck" data-categories="adultos">
             <div class="agenda-day-header">
               <div class="day-number day-number-gold">DECK</div>
               <div class="day-meta">
-                <h3>Talleres y Demos de Oficios · Deck del Puerto San Carlos</h3>
+                <h3>Talleres y Demos de Oficios para Adultos · Deck del Puerto</h3>
                 <span>Duran aprox. 2 hs · Con inscripción previa por formulario (excepto demo sin cupo)</span>
               </div>
             </div>
             <div class="agenda-events">
-              <div class="oficios-grid" data-cat="oficios talleres">
+              <div class="oficios-grid" data-cat="adultos">
                 <div class="oficio-card">
                   <div class="oficio-when">Jueves 17 · 17:00 hs</div>
                   <strong>Un plato de sitio para tu mesa navideña</strong>
@@ -424,13 +424,16 @@
               </div>
             </div>
           </article>
+
+          <h3 class="agenda-group-heading reveal-on-scroll" id="agenda-infancias-heading">Actividades y Talleres para las Infancias</h3>
+
           <!-- Miércoles 16 -->
           <article class="agenda-day-block reveal-on-scroll" data-categories="caritas papanoel">
             <div class="agenda-day-header">
               <div class="day-number">16</div>
               <div class="day-meta">
                 <h3>Miércoles 16 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Grilla de las Infancias (Tarde)</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
@@ -476,7 +479,7 @@
               <div class="day-number">17</div>
               <div class="day-meta">
                 <h3>Jueves 17 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Grilla de las Infancias (Tarde)</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
@@ -506,16 +509,16 @@
           </article>
 
           <!-- Viernes 18 -->
-          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres">
+          <article class="agenda-day-block reveal-on-scroll" data-categories="infancias">
             <div class="agenda-day-header">
               <div class="day-number">18</div>
               <div class="day-meta">
                 <h3>Viernes 18 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Turno Tarde</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Taller para las Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
-              <div class="agenda-row" data-cat="talleres">
+              <div class="agenda-row" data-cat="infancias">
                 <span class="time-pill">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                   16:00 - 17:00
@@ -533,16 +536,16 @@
           </article>
 
           <!-- Sábado 19 -->
-          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres">
+          <article class="agenda-day-block reveal-on-scroll" data-categories="infancias">
             <div class="agenda-day-header">
               <div class="day-number">19</div>
               <div class="day-meta">
                 <h3>Sábado 19 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Turno Mañana</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Taller para las Infancias (Turno Mañana)</span>
               </div>
             </div>
             <div class="agenda-events">
-              <div class="agenda-row" data-cat="talleres">
+              <div class="agenda-row" data-cat="infancias">
                 <span class="time-pill">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                   10:00 - 12:00
@@ -560,16 +563,16 @@
           </article>
 
           <!-- Domingo 20 -->
-          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres">
+          <article class="agenda-day-block reveal-on-scroll" data-categories="infancias">
             <div class="agenda-day-header">
               <div class="day-number">20</div>
               <div class="day-meta">
                 <h3>Domingo 20 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Turno Tarde</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Taller para las Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
-              <div class="agenda-row" data-cat="talleres">
+              <div class="agenda-row" data-cat="infancias">
                 <span class="time-pill">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                   16:00 - 17:00
@@ -587,16 +590,16 @@
           </article>
 
           <!-- Lunes 21 -->
-          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres caritas">
+          <article class="agenda-day-block reveal-on-scroll" data-categories="infancias caritas">
             <div class="agenda-day-header">
               <div class="day-number">21</div>
               <div class="day-meta">
                 <h3>Lunes 21 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Turno Tarde</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
-              <div class="agenda-row" data-cat="talleres">
+              <div class="agenda-row" data-cat="infancias">
                 <span class="time-pill">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                   16:00 - 17:00
@@ -630,7 +633,7 @@
               <div class="day-number">22</div>
               <div class="day-meta">
                 <h3>Martes 22 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Turno Tarde</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
@@ -649,12 +652,12 @@
           </article>
 
           <!-- Miércoles 23 -->
-          <article class="agenda-day-block reveal-on-scroll" data-categories="caritas talleres">
+          <article class="agenda-day-block reveal-on-scroll" data-categories="caritas infancias">
             <div class="agenda-day-header">
               <div class="day-number">23</div>
               <div class="day-meta">
                 <h3>Miércoles 23 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Turno Tarde</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
@@ -669,7 +672,7 @@
                 </div>
                 <span class="venue-label">Puerto San Carlos</span>
               </div>
-              <div class="agenda-row" data-cat="talleres">
+              <div class="agenda-row" data-cat="infancias">
                 <span class="time-pill">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                   16:00 - 18:00
@@ -687,16 +690,16 @@
           </article>
 
           <!-- Sábado 26 -->
-          <article class="agenda-day-block reveal-on-scroll" data-categories="talleres">
+          <article class="agenda-day-block reveal-on-scroll" data-categories="infancias">
             <div class="agenda-day-header">
               <div class="day-number">26</div>
               <div class="day-meta">
                 <h3>Sábado 26 de Diciembre</h3>
-                <span>Feria abierta de 10:00 a 21:00 hs · Turno Tarde</span>
+                <span>Feria abierta de 10:00 a 21:00 hs · Taller para las Infancias (Turno Tarde)</span>
               </div>
             </div>
             <div class="agenda-events">
-              <div class="agenda-row" data-cat="talleres">
+              <div class="agenda-row" data-cat="infancias">
                 <span class="time-pill">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                   16:00 - 18:00

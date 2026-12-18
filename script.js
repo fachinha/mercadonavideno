@@ -383,6 +383,7 @@ function initSectionParallax() {
 function initAgendaFilters() {
   const buttons = document.querySelectorAll('[data-agenda-filter]');
   const dayBlocks = document.querySelectorAll('.agenda-day-block');
+  const infanciasHeading = document.getElementById('agenda-infancias-heading');
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -406,6 +407,10 @@ function initAgendaFilters() {
 
         block.classList.toggle('hidden-by-filter', visibleItems === 0);
       });
+
+      if (infanciasHeading) {
+        infanciasHeading.classList.toggle('hidden-by-filter', cat === 'adultos');
+      }
     });
   });
 }

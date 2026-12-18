@@ -1267,8 +1267,20 @@ textarea {
 }
 
 .agenda-day-block.hidden-by-filter,
-.agenda-row.hidden-by-filter {
+.agenda-row.hidden-by-filter,
+.agenda-group-heading.hidden-by-filter {
   display: none;
+}
+
+.agenda-group-heading {
+  margin-top: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  color: var(--gold-warm);
+  line-height: 1.2;
 }
 
 .agenda-day-header {
