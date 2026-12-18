@@ -1362,16 +1362,17 @@ textarea {
   white-space: nowrap;
 }
 
-.venue-label-form {
-  color: #D9F99D;
-  background: rgba(155, 202, 52, 0.16);
-  border-color: rgba(155, 202, 52, 0.42);
+.btn-agenda-form {
+  margin-top: 0;
+  white-space: nowrap;
+  justify-self: end;
 }
 
-.venue-label-fee {
-  color: #FFE4D6;
-  background: rgba(207, 71, 55, 0.28);
-  border-color: rgba(255, 174, 158, 0.42);
+@media (max-width: 720px) {
+  .btn-agenda-form {
+    justify-self: start;
+    margin-top: 0.2rem;
+  }
 }
 
 .agenda-notes-box {
